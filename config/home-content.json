@@ -1,0 +1,94 @@
+{
+  "articles": [
+    {
+      "title": "Itaipu registra 30 mil tentativas de ataques em teste de cibersegurança",
+      "category": "Segurança digital",
+      "date": "2026-12-03",
+      "image": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=1000&q=85",
+      "summary": "Uma honeynet criada pelo Itaipu Parquetec simulou sistemas da usina e identificou cerca de 30 mil tentativas de invasão em 24 horas. O experimento ajuda especialistas a entender o comportamento de invasores e fortalecer a proteção de infraestruturas críticas.",
+      "link": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/armadilha-identifica-30-mil-ataques-hackers-falsa-itaipu-em-24h",
+      "id": "1796328000001"
+    },
+    {
+      "title": "Governo amplia infraestrutura digital e investimentos em inteligência artificial",
+      "category": "Inteligência artificial",
+      "date": "2026-12-09",
+      "image": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1000&q=85",
+      "summary": "O Ministério da Gestão destacou avanços em nuvem governamental, segurança cibernética e soluções de inteligência artificial. A iniciativa busca ampliar a autonomia tecnológica do país e reforçar o controle sobre dados e serviços públicos.",
+      "link": "https://www.gov.br/gestao/pt-br/assuntos/noticias/2026/dezembro/mgi-fortalece-soberania-digital-do-brasil-com-infraestrutura-publica-de-tecnologia-e-investimentos-em-inteligencia-artificial/",
+      "id": "1796328000002"
+    },
+    {
+      "title": "Brasil trabalha em inteligência artificial nacional para reforçar a segurança digital",
+      "category": "Inteligência artificial",
+      "date": "2026-12-16",
+      "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?w=1000&q=85",
+      "summary": "O governo estuda uma solução brasileira de inteligência artificial para apoiar a defesa cibernética de órgãos públicos. O projeto prevê monitoramento distribuído das redes e cooperação entre equipes de segurança para identificar ameaças.",
+      "link": "https://sindpd.org.br/2026/12/16/brasil-ia-nacional-seguranca-digital/",
+      "id": "1796328000003"
+    },
+    {
+      "title": "Ciberataques com apoio de IA elevam alerta e pressionam empresas brasileiras",
+      "category": "Segurança digital",
+      "date": "2026-12-21",
+      "image": "https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=1000&q=85",
+      "summary": "O avanço de ferramentas de inteligência artificial está acelerando a descoberta e a exploração de falhas digitais. No Brasil, a previsão de aumento dos investimentos em segurança reforça a importância de proteger acessos, fornecedores e dados corporativos.",
+      "link": "https://www1.folha.uol.com.br/tec/2026/12/ciberataques-disparam-e-gasto-com-seguranca-digital-deve-chegar-a-r-30-bi-no-brasil-em-2027.shtml",
+      "id": "1796328000004"
+    },
+    {
+      "title": "Supercomputador público de IA pode ter inauguração adiada para 2028",
+      "category": "Hardware e infraestrutura",
+      "date": "2026-12-21",
+      "image": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1000&q=85",
+      "summary": "O projeto de um supercomputador público voltado à inteligência artificial enfrenta ajustes no cronograma de contratação e aquisição de chips. A estrutura deverá apoiar pesquisas, empresas e o desenvolvimento de tecnologias nacionais.",
+      "link": "https://c-level.folha.uol.com.br/infraestrutura/2026/12/inauguracao-de-supercomputador-pelo-governo-pode-ficar-para-2028-diz-ministra.shtml",
+      "id": "1796328000005"
+    },
+    {
+      "title": "IA brasileira passa a apoiar investigações e análise de informações",
+      "category": "Inteligência artificial",
+      "date": "2026-12-21",
+      "image": "https://images.unsplash.com/photo-1516321315623-4d3d3d3b3d3b?w=1000&q=85",
+      "summary": "Uma plataforma brasileira conecta informações como imagens, registros e dados de ocorrências para auxiliar investigações. A tecnologia também levanta discussões importantes sobre privacidade, governança e uso responsável de dados.",
+      "link": "https://www.uol.com.br/tilt/noticias/redacao/2026/12/21/ia-feita-no-brasil-ja-ajuda-a-prender-de-assassinos-a-ladroes-de-celular.ghtm",
+      "id": "1796328000006"
+    },
+    {
+      "title": "Câmara adia votação do projeto que pretende regulamentar a inteligência artificial",
+      "category": "Tecnologia e legislação",
+      "date": "2026-12-21",
+      "image": "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1000&q=85",
+      "summary": "A análise do projeto brasileiro de regulamentação da inteligência artificial foi transferida para fevereiro de 2027. A proposta trata de direitos de usuários, deveres de empresas, fiscalização e regras para aplicações de maior risco.",
+      "link": "https://economia.uol.com.br/noticias/redacao/2026/12/21/camara-adia-para-nova-legislatura-a-votacao-de-projeto-que-regula-ia.ghtm",
+      "id": "1796328000007"
+    },
+    {
+      "title": "Amazon apresenta modelo de IA de pesos abertos e novo chip",
+      "category": "Inteligência artificial",
+      "date": "2026-12-01",
+      "image": "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1000&q=85",
+      "summary": "A Amazon anunciou o modelo Amazon Ergo, voltado a tarefas complexas e agentes autônomos, junto a novidades em seus chips para inteligência artificial. A estratégia reforça a disputa por modelos avançados e infraestrutura própria de computação.",
+      "link": "https://www.uol.com.br/tilt/colunas/helton-simoes-gomes/2026/12/01/amazon-lanca-ia-de-codigo-aberto-e-entra-em-tecnologia-alvo-da-casa-branca.ghtm",
+      "id": "1796328000008"
+    },
+    {
+      "title": "Debate no Senado defende coordenação nacional contra ataques digitais",
+      "category": "Segurança digital",
+      "date": "2026-12-14",
+      "image": "https://images.unsplash.com/photo-1557804506-669a67965ba0?w=1000&q=85",
+      "summary": "Especialistas e representantes do setor público e privado defenderam uma estrutura nacional para coordenar a prevenção e a resposta a incidentes cibernéticos. O debate também abordou soberania tecnológica e proteção de serviços essenciais.",
+      "link": "https://www12.senado.leg.br/noticias/materias/2026/12/14/debatedores-pedem-agencia-para-coordenar-defesa-contra-ataques-digitais",
+      "id": "1796328000009"
+    },
+    {
+      "title": "Notebook Dell 15",
+      "category": "Notebook",
+      "date": "2026-12-01",
+      "image": "https://cdn.shoppub.io/cdn-cgi/image/w=1000,h=1000,q=80,f=auto/oficinadosbits/media/uploads/produtos/foto/zgumlmdw/file.png",
+      "summary": "Dell 15: o notebook de 15,6 polegadas pensado para produtividade no dia a dia.",
+      "link": "https://olhardigital.com.br/2026/11/30/lounge-dell/analise-dell-15/",
+      "id": "1796328000010"
+    }
+  ]
+}

@@ -1,0 +1,586 @@
+[
+  {
+    "category": "Desenvolvimento e Automação",
+    "name": "Automação de Tarefas com Python",
+    "price": "450,00",
+    "icon": "fa-robot",
+    "description": "Desenvolvimento de scripts em Python para automatizar tarefas repetitivas, organizar arquivos, processar informações e executar rotinas.",
+    "note": "Valor inicial. Depende da complexidade da automação."
+  },
+  {
+    "category": "Armazenamento e backup",
+    "name": "Backup de arquivos",
+    "price": "30,00",
+    "icon": "fa-database",
+    "description": "No próprio drive ou drive externo do cliente - Até 2 GB",
+    "note": ""
+  },
+  {
+    "category": "Peças e componentes",
+    "name": "Bateria CR2032 para CMOS",
+    "price": "10,00",
+    "icon": "fa-battery-half",
+    "description": "Preço de acordo com demanda de mercado (valor + 10,00)",
+    "note": "Valor sujeito ao mercado"
+  },
+  {
+    "category": "Formatação e software",
+    "name": "Formatação Windows 10 + Pacote 1",
+    "price": "100,00",
+    "icon": "fa-brands fa-brands fa-windows",
+    "description": "Windows 10 + LibreOffice",
+    "note": ""
+  },
+  {
+    "category": "Formatação e software",
+    "name": "Formatação Windows 10 + Pacote 2",
+    "price": "110,00",
+    "icon": "fa-brands fa-windows",
+    "description": "Windows 10 + LibreOffice + Backup (2GB)",
+    "note": ""
+  },
+  {
+    "category": "Formatação e software",
+    "name": "Formatação Windows 10 + Pacote 3",
+    "price": "150,00",
+    "icon": "fa-brands fa-windows",
+    "description": "Windows 10 + LibreOffice + antivírus",
+    "note": ""
+  },
+  {
+    "category": "Formatação e software",
+    "name": "Formatação Windows 7/8.1 + Pacote 4",
+    "price": "80,00",
+    "icon": "fa-brands fa-windows",
+    "description": "Windows 7 / 8.1 + LibreOffice",
+    "note": ""
+  },
+  {
+    "category": "Formatação e software",
+    "name": "Formatação Windows 10 + Pacote 5",
+    "price": "80,00",
+    "icon": "fa-brands fa-windows",
+    "description": "Windows 10 + Office 2007",
+    "note": ""
+  },
+  {
+    "category": "Formatação e software",
+    "name": "Formatação Windows 10 Pro",
+    "price": "120,00",
+    "icon": "fa-brands fa-windows",
+    "description": "Windows 10 Pro + configuração",
+    "note": ""
+  },
+  {
+    "category": "Formatação e software",
+    "name": "Formatação Windows 11",
+    "price": "180,00",
+    "icon": "fa-brands fa-windows",
+    "description": "Windows 11 + LibreOffice",
+    "note": "Ativação da própia máquina"
+  },
+  {
+    "category": "Segurança digital",
+    "name": "Instalação de antivírus (Avast)",
+    "price": "80,00",
+    "icon": "fa-shield-virus",
+    "description": "Assinatura do cliente",
+    "note": ""
+  },
+  {
+    "category": "Formatação e software",
+    "name": "Instalação de programas FREE",
+    "price": "50,00",
+    "icon": "fa-download",
+    "description": "Instalação de programas gratuitos",
+    "note": ""
+  },
+  {
+    "category": "Formatação e software",
+    "name": "Instalação de programas pagos",
+    "price": "80,00",
+    "icon": "fa-laptop-code",
+    "description": "Instalação de programas licenciados",
+    "note": "Licença não inclusa"
+  },
+  {
+    "category": "Formatação e software",
+    "name": "Instalação Office 2010",
+    "price": "80,00",
+    "icon": "fa-file-word",
+    "description": "",
+    "note": "Licença não inclusa"
+  },
+  {
+    "category": "Manutenção física",
+    "name": "Limpeza do sistema",
+    "price": "30,00",
+    "icon": "fa-broom",
+    "description": "Limpeza de cache, e arquivos ocultos",
+    "note": ""
+  },
+  {
+    "category": "Manutenção física",
+    "name": "Limpeza e troca de pasta térmica",
+    "price": "120,00",
+    "icon": "fa-temperature-half",
+    "description": "Limpeza física interna e troca de pasta térmica do processador",
+    "note": ""
+  },
+  {
+    "category": "Peças e componentes",
+    "name": "Memória RAM",
+    "price": "40,00",
+    "icon": "fa-memory",
+    "description": "Preço de acordo com demanda de mercado (valor + 40,00)",
+    "note": "Valor sujeito ao mercado"
+  },
+  {
+    "category": "Peças e componentes",
+    "name": "Placa de conexão Ethernet/rede",
+    "price": "50,00",
+    "icon": "fa-network-wired",
+    "description": "Preço de acordo com demanda de mercado (valor + 50,00)",
+    "note": "Valor sujeito ao mercado"
+  },
+  {
+    "category": "Formatação e software",
+    "name": "Substituição, instalação de drivers",
+    "price": "50,00",
+    "icon": "fa-download",
+    "description": "",
+    "note": ""
+  },
+  {
+    "category": "Licenças e ativação",
+    "name": "Chave de ativação do Windows",
+    "price": "80,00",
+    "icon": "fa-key",
+    "description": "Chave de ativação Digital",
+    "note": ""
+  },
+  {
+    "category": "Licenças e ativação",
+    "name": "Ativação Office",
+    "price": "80,00",
+    "icon": "fa-key",
+    "description": "Chave de ativação Digital",
+    "note": ""
+  },
+  {
+    "category": "Manutenção física",
+    "name": "Manutenção de slot do processador",
+    "price": "100,00",
+    "icon": "fa-microchip",
+    "description": "Desamassar pinos",
+    "note": "Sujeito à avaliação"
+  },
+  {
+    "category": "Armazenamento e backup",
+    "name": "Teste HD + aluguel",
+    "price": "80,00",
+    "icon": "fa-hard-drive",
+    "description": "Empréstimo de HD e teste",
+    "note": "HDD 2.5 - 320GB"
+  },
+  {
+    "category": "Peças e componentes",
+    "name": "HDD Sata 320 GB 2.5",
+    "price": "110,00",
+    "icon": "fa-hard-drive",
+    "description": "",
+    "note": "Valor sujeito ao mercado"
+  },
+  {
+    "category": "Armazenamento e backup",
+    "name": "Troca SSD/HD + Formatação",
+    "price": "240,00",
+    "icon": "fa-hard-drive",
+    "description": "Troca de hardware + Windows 11",
+    "note": "Peça não inclusa - Ativação da máquina"
+  },
+  {
+    "category": "Peças e componentes",
+    "name": "SSD 240 GB Kingston A400",
+    "price": "320,00",
+    "icon": "fa-hard-drive",
+    "description": "",
+    "note": "Valor sujeito ao mercado"
+  },
+  {
+    "category": "Peças e componentes",
+    "name": "Cabo SATA HD/SSD 3.0",
+    "price": "15,00",
+    "icon": "fa-plug",
+    "description": "",
+    "note": "Valor sujeito ao mercado"
+  },
+  {
+    "category": "Manutenção física",
+    "name": "Troca Processador + Limpeza + Pasta",
+    "price": "180,00",
+    "icon": "fa-microchip",
+    "description": "Troca de processador, limpeza e pasta térmica",
+    "note": "Processador não inclusa"
+  },
+  {
+    "category": "Peças e componentes",
+    "name": "Fonte ATX 500W",
+    "price": "180,00",
+    "icon": "fa-plug",
+    "description": "Fonte ATX 500W nominal",
+    "note": "Valor sujeito ao mercado"
+  },
+  {
+    "category": "Manutenção física",
+    "name": "Troca de fonte",
+    "price": "60,00",
+    "icon": "fa-plug",
+    "description": "",
+    "note": "Peça não inclusa"
+  },
+  {
+    "category": "Manutenção física",
+    "name": "Verificação de componentes + testes",
+    "price": "80,00",
+    "icon": "fa-list-check",
+    "description": "",
+    "note": "Não inclui serviços prestados"
+  },
+  {
+    "category": "Manutenção física",
+    "name": "Limpeza completa",
+    "price": "180,00",
+    "icon": "fa-broom",
+    "description": "Limpeza física e sistema",
+    "note": "Inclui troca de pasta térmica do processador"
+  },
+  {
+    "category": "Peças e componentes",
+    "name": "Air Cooler Master Hyper H412R",
+    "price": "160,00",
+    "icon": "fa-fan",
+    "description": "",
+    "note": "Valor sujeito ao mercado"
+  },
+  {
+    "category": "Peças e componentes",
+    "name": "Cooler 140mm 12V",
+    "price": "42,51",
+    "icon": "fa-fan",
+    "description": "",
+    "note": "Valor sujeito ao mercado"
+  },
+  {
+    "category": "Peças e componentes",
+    "name": "SSD 480 GB Kingston A400",
+    "price": "530,99",
+    "icon": "fa-hard-drive",
+    "description": "",
+    "note": "Valor sujeito ao mercado"
+  },
+  {
+    "category": "Peças e componentes",
+    "name": "Fonte Gamer 600W Real T-DAGGER",
+    "price": "260,00",
+    "icon": "fa-plug-circle-bolt",
+    "description": "",
+    "note": "Valor sujeito ao mercado"
+  },
+  {
+    "category": "Manutenção física",
+    "name": "Reparo/solda de componentes",
+    "price": "70,00",
+    "icon": "fa-microchip",
+    "description": "",
+    "note": "Sujeito à avaliação"
+  },
+  {
+    "category": "Manutenção física",
+    "name": "Troca/instalação de placa-mãe",
+    "price": "80,00",
+    "icon": "fa-microchip",
+    "description": "",
+    "note": "Peça não inclusa"
+  },
+  {
+    "category": "Armazenamento e backup",
+    "name": "Instalação SSD M.2 SATA/NVMe",
+    "price": "100,00",
+    "icon": "fa-hard-drive",
+    "description": "",
+    "note": "Peça não inclusa"
+  },
+  {
+    "category": "Peças e componentes",
+    "name": "SSD WD SATA 480 GB",
+    "price": "490,90",
+    "icon": "fa-hard-drive",
+    "description": "",
+    "note": "Valor sujeito ao mercado"
+  },
+  {
+    "category": "Formatação e software",
+    "name": "Instalação de driver/HD",
+    "price": "80,00",
+    "icon": "fa-download",
+    "description": "",
+    "note": "Peças não inclusas"
+  },
+  {
+    "category": "Peças e componentes",
+    "name": "Troca/instalação de placa de áudio",
+    "price": "50,00",
+    "icon": "fa-volume-high",
+    "description": "",
+    "note": "Peça não inclusa"
+  },
+  {
+    "category": "Manutenção física",
+    "name": "Troca de processador",
+    "price": "100,00",
+    "icon": "fa-microchip",
+    "description": "",
+    "note": "Peça não inclusa"
+  },
+  {
+    "category": "Manutenção física",
+    "name": "Limpeza Interna Notebook/PC",
+    "price": "50,00",
+    "icon": "fa-broom",
+    "description": "Não inclui troca de pasta térmica",
+    "note": ""
+  },
+  {
+    "category": "Manutenção física",
+    "name": "Limpeza Interna Notebook/PC",
+    "price": "150,00",
+    "icon": "fa-broom",
+    "description": "Inclui troca de pasta térmica",
+    "note": ""
+  },
+  {
+    "category": "Formatação e software",
+    "name": "Instalação e atualização de Drivers",
+    "price": "50,00",
+    "icon": "fa-download",
+    "description": "Atualização do software dos drives e componentes",
+    "note": "Preço por driver"
+  },
+  {
+    "category": "Segurança digital",
+    "name": "Remoção de Vírus/Malware",
+    "price": "130,00",
+    "icon": "fa-shield-virus",
+    "description": "Limpeza lógica",
+    "note": ""
+  },
+  {
+    "category": "Backup e dados",
+    "name": "Backup de dados até 100 GB",
+    "price": "120,00",
+    "icon": "fa-database",
+    "description": "Cópia organizada dos seus dados, até 100 GB.",
+    "note": "Driver do cliente"
+  },
+  {
+    "category": "Suporte técnico",
+    "name": "Diagnóstico Técnico",
+    "price": "70,00",
+    "icon": "fa-stethoscope",
+    "description": "Verificação de erros e danos",
+    "note": "Valor abatido se aprovado"
+  },
+  {
+    "category": "Armazenamento e backup",
+    "name": "Instalação de SSD / HD",
+    "price": "120,00",
+    "icon": "fa-hard-drive",
+    "description": "",
+    "note": "Peça não inclusa"
+  },
+  {
+    "category": "Peças e componentes",
+    "name": "Instalação de Memória RAM",
+    "price": "80,00",
+    "icon": "fa-memory",
+    "description": "",
+    "note": "Peça não inclusa"
+  },
+  {
+    "category": "Armazenamento e backup",
+    "name": "Troca de HD por SSD + Clonagem",
+    "price": "220,00",
+    "icon": "fa-copy",
+    "description": "Mantém sistema",
+    "note": "Peças não inslusas"
+  },
+  {
+    "category": "Manutenção física",
+    "name": "Troca de Pasta Térmica",
+    "price": "120,00",
+    "icon": "fa-temperature-half",
+    "description": "PC / Notebook",
+    "note": ""
+  },
+  {
+    "category": "Rede e periféricos",
+    "name": "Configuração de Rede/Wi-Fi",
+    "price": "100,00",
+    "icon": "fa-wifi",
+    "description": "Roteador e dispositivos",
+    "note": "Peças não inclusas"
+  },
+  {
+    "category": "Rede e periféricos",
+    "name": "Configuração de Impressora",
+    "price": "80,00",
+    "icon": "fa-print",
+    "description": "USB ou Wi-Fi",
+    "note": ""
+  },
+  {
+    "category": "Formatação e software",
+    "name": "Instalação Pacote Office",
+    "price": "80,00",
+    "icon": "fa-file-word",
+    "description": "Não inclui licença",
+    "note": ""
+  },
+  {
+    "category": "Rede e periféricos",
+    "name": "Configuração de E-mail Corporativo",
+    "price": "60,00",
+    "icon": "fa-envelope",
+    "description": "Por conta",
+    "note": ""
+  },
+  {
+    "category": "Suporte técnico",
+    "name": "Suporte Remoto",
+    "price": "80,00",
+    "icon": "fa-headset",
+    "description": "Acesso remoto",
+    "note": "Valor cobrado por 1(uma) hora"
+  },
+  {
+    "category": "Suporte técnico",
+    "name": "Suporte Presencial",
+    "price": "120,00",
+    "icon": "fa-user-gear",
+    "description": "BH e região",
+    "note": "Valor pode variar por distância"
+  },
+  {
+    "category": "Suporte técnico",
+    "name": "Visita Técnica",
+    "price": "120,00",
+    "icon": "fa-location-dot",
+    "description": "",
+    "note": "Valor pode variar por distância"
+  },
+  {
+    "category": "Armazenamento e backup",
+    "name": "Recuperação de Arquivos",
+    "price": "200,00",
+    "icon": "fa-folder-open",
+    "description": "Recuperamos todos arquivos do HD/SSD",
+    "note": "Sujeito à arquivos corrompidos"
+  },
+  {
+    "category": "Montagem e upgrade",
+    "name": "Montagem de Computador",
+    "price": "250,00",
+    "icon": "fa-computer",
+    "description": "PC novo",
+    "note": "Peças não inclusas - Valor sujeito à avaliação"
+  },
+  {
+    "category": "Armazenamento e backup",
+    "name": "Configuração de Backup Automático",
+    "price": "150,00",
+    "icon": "fa-cloud-arrow-up",
+    "description": "Local ou nuvem",
+    "note": "Criação de rotinas"
+  },
+  {
+    "category": "Peças e componentes",
+    "name": "Troca de Tela de Notebook",
+    "price": "220,00",
+    "icon": "fa-display",
+    "description": "",
+    "note": "Peça não inclusa - Valor sujeito à avaliação"
+  },
+  {
+    "category": "Desenvolvimento e Automação",
+    "name": "Automação de Planilhas Excel",
+    "price": "350,00",
+    "icon": "fa-file-excel",
+    "description": "Criação de automações para Excel com Python, incluindo preenchimento automático, tratamento de dados, relatórios e consolidação de planilhas.",
+    "note": "Planilhas e regras de negócio fornecidas pelo cliente."
+  },
+  {
+    "category": "Desenvolvimento e Automação",
+    "name": "Integração entre Sistemas e APIs",
+    "price": "1.200,00",
+    "icon": "fa-plug",
+    "description": "Desenvolvimento de integrações entre sistemas, plataformas e serviços utilizando APIs para automatizar a troca de informações.",
+    "note": "Valor inicial. APIs e acessos devem estar disponíveis."
+  },
+  {
+    "category": "Desenvolvimento e Automação",
+    "name": "Web Scraping e Extração de Dados",
+    "price": "650,00",
+    "icon": "fa-database",
+    "description": "Desenvolvimento de robôs para coleta automatizada de informações em sites, organização dos dados e exportação para Excel ou CSV.",
+    "note": "Sujeito à disponibilidade dos dados e às regras do site."
+  },
+  {
+    "category": "Desenvolvimento de Sites",
+    "name": "Criação de Landing Page",
+    "price": "900,00",
+    "icon": "fa-window-maximize",
+    "description": "Desenvolvimento de página profissional para divulgação de produtos, serviços ou campanhas, com layout responsivo e integração com WhatsApp.",
+    "note": "Página única. Domínio e hospedagem não inclusos."
+  },
+  {
+    "category": "Desenvolvimento de Sites",
+    "name": "Criação de Site Institucional",
+    "price": "2.200,00",
+    "icon": "fa-globe",
+    "description": "Criação de site profissional para empresas, com páginas institucionais, apresentação de serviços, contato, redes sociais e adaptação para celulares.",
+    "note": "Pacote inicial de até 5 páginas. Domínio e hospedagem não inclusos."
+  },
+  {
+    "category": "Sistemas Personalizados",
+    "name": "Desenvolvimento de Sistema Web",
+    "price": "2.500,00",
+    "icon": "fa-code",
+    "description": "Desenvolvimento de sistemas personalizados para controle de cadastros, consultas, registros, relatórios e gerenciamento de informações.",
+    "note": "Valor inicial para projetos simples. Funcionalidades adicionais sob orçamento."
+  },
+  {
+    "category": "Sistemas Personalizados",
+    "name": "Painel Administrativo e Dashboard",
+    "price": "1.500,00",
+    "icon": "fa-chart-line",
+    "description": "Criação de painéis administrativos com indicadores, gráficos, filtros, consultas e acompanhamento de informações em tempo real ou por atualização.",
+    "note": "Valor inicial. Depende das fontes de dados e funcionalidades."
+  },
+  {
+    "category": "Integrações e Produtividade",
+    "name": "Automação com Google Sheets",
+    "price": "450,00",
+    "icon": "fa-table",
+    "description": "Automatização de planilhas Google com Google Apps Script, formulários, atualizações automáticas, notificações e geração de relatórios.",
+    "note": "Valor inicial. Não inclui serviços externos pagos."
+  },
+  {
+    "category": "Suporte e Manutenção",
+    "name": "Manutenção de Sites e Sistemas",
+    "price": "180,00",
+    "icon": "fa-screwdriver-wrench",
+    "description": "Manutenção preventiva e corretiva de sites e sistemas, correção de erros, pequenos ajustes, atualização de conteúdo e verificações técnicas.",
+    "note": "Valor mensal inicial para manutenção básica, com escopo limitado."
+  }
+]
