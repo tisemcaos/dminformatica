@@ -1,0 +1,129 @@
+/* ==========================================================================
+   DM INFORMÁTICA - MENU FLUTUANTE RESPONSIVO
+   Mantém o visual original e corrige a distribuição dos itens no mobile.
+   ========================================================================== */
+
+.dock-item.active {
+    background: rgba(255, 107, 26, 0.15) !important;
+    color: var(--orange-primary, #ff6b1a) !important;
+    border: 1px solid rgba(255, 107, 26, 0.4) !important;
+    box-shadow: 0 0 15px rgba(255, 107, 26, 0.25);
+}
+
+.dock-item.active i {
+    color: var(--orange-primary, #ff6b1a);
+    transform: scale(1.1);
+}
+
+.whatsapp-fab {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background-color: #25d366;
+    color: #ffffff;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+    z-index: 1000;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    text-decoration: none;
+    animation: pulse-whatsapp 2s infinite;
+}
+
+/* CELULARES E TABLETS */
+@media (max-width: 768px) {
+    .floating-dock {
+        position: fixed;
+        left: 50%;
+        bottom: calc(15px + env(safe-area-inset-bottom, 0px));
+        transform: translateX(-50%);
+        width: calc(100% - 24px);
+        max-width: 420px;
+        min-width: 0;
+        box-sizing: border-box;
+
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: clamp(2px, 1.2vw, 8px);
+        padding: 8px clamp(7px, 2vw, 14px);
+
+        z-index: 998;
+        background: rgba(15, 15, 15, 0.92);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+    }
+
+    .floating-dock .dock-item {
+        flex: 1 1 0;
+        min-width: 0;
+        max-width: none;
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        padding: 10px 2px;
+        margin: 0;
+        text-align: center;
+        overflow: hidden;
+    }
+
+    .floating-dock .dock-item i {
+        display: block;
+        flex: 0 0 auto;
+        margin: 0;
+        font-size: clamp(18px, 5.5vw, 25px);
+        line-height: 1;
+        white-space: nowrap;
+    }
+
+    .floating-dock .dock-item .dock-text {
+        display: none;
+    }
+
+    .floating-dock .dock-item.active {
+        flex: 1 1 0;
+        min-width: 0;
+    }
+
+    .whatsapp-fab {
+        bottom: calc(90px + env(safe-area-inset-bottom, 0px));
+        right: 20px;
+        width: 52px;
+        height: 52px;
+        font-size: 1.6rem;
+        z-index: 999;
+    }
+}
+
+/* CELULARES COM LARGURA REDUZIDA */
+@media (max-width: 360px) {
+    .floating-dock {
+        width: calc(100% - 16px);
+        gap: 1px;
+        padding: 7px 5px;
+    }
+
+    .floating-dock .dock-item {
+        padding: 9px 1px;
+    }
+
+    .floating-dock .dock-item i {
+        font-size: 19px;
+    }
+
+    .whatsapp-fab {
+        right: 14px;
+        width: 48px;
+        height: 48px;
+        font-size: 1.45rem;
+    }
+}

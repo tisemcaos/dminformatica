@@ -1,0 +1,547 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* ============================================================
+   VARIÁVEIS
+   ============================================================ */
+:root {
+    color-scheme: dark;
+    --bg: #0c0d12;
+    --panel: #151720;
+    --panel2: #1b1e29;
+    --line: #2b2e3b;
+    --text: #f5f6fa;
+    --muted: #a3a8b8;
+    --orange: #ff6b1a;
+    --green: #72d6a0;
+}
+
+/* ============================================================
+   RESET / BASE
+   ============================================================ */
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(ellipse at 80% 0, #28202a 0, transparent 38%), var(--bg);
+    color: var(--text);
+    font: 14px/1.6 Inter, system-ui, sans-serif;
+}
+
+button,
+input,
+textarea { font: inherit; }
+
+.contact-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: #ff914d;
+    font-size: .72rem;
+    font-weight: 800;
+    letter-spacing: .16em;
+}
+.contact-eyebrow {
+    padding: 9px 13px;
+    border: 1px solid rgba(255,126,58,.25);
+    border-radius: 30px;
+    background: rgba(255,107,26,.07);
+}
+
+/* ============================================================
+   TOPBAR / MARCA / AÇÕES
+   ============================================================ */
+.topbar {
+    min-height: 74px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 12px max(22px, calc((100% - 1380px) / 2));
+    background: #0c0d12eF;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    backdrop-filter: blur(14px);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: inherit;
+    text-decoration: none;
+    font-weight: 800;
+}
+
+.brand img {
+    width: 43px;
+    height: 43px;
+    object-fit: contain;
+}
+
+.brand small {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: .12em;
+    font-weight: 600;
+}
+
+.top-actions {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.top-link {
+    color: #f4b18a;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.top-link:hover { color: #fff; }
+
+/* ============================================================
+   SHELL / INTRO / TÍTULOS
+   ============================================================ */
+.shell {
+    max-width: 1380px;
+    margin: auto;
+    padding: 38px 24px 28px;
+}
+
+.intro {
+    max-width: 850px;
+    margin-bottom: 22px;
+}
+
+.eyebrow {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .15em;
+    color: var(--orange);
+}
+
+h1 {
+    font-size: clamp(32px, 5vw, 48px);
+    line-height: 1.12;
+    letter-spacing: -.045em;
+    margin: 9px 0 12px;
+}
+
+h1 em {
+    font-style: normal;
+    color: var(--orange);
+}
+
+.intro p,
+.panel-heading p {
+    color: var(--muted);
+    margin: 0;
+}
+
+/* ============================================================
+   NOTICE
+   ============================================================ */
+.notice {
+    display: flex;
+    gap: 13px;
+    padding: 15px 18px;
+    border: 1px solid #8d4b2a;
+    background: #251a17;
+    border-radius: 13px;
+    margin: 22px 0;
+}
+
+.notice > i {
+    font-size: 20px;
+    color: var(--orange);
+    margin-top: 3px;
+}
+
+.notice p {
+    margin: 3px 0 0;
+    color: #d3c1b9;
+    font-size: 12px;
+}
+
+.notice code {
+    color: #fff;
+    background: #17100e;
+    padding: 2px 5px;
+    border-radius: 4px;
+}
+
+/* ============================================================
+   WORKSPACE / PAINÉIS
+   ============================================================ */
+.workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(360px, .85fr);
+    gap: 20px;
+    align-items: start;
+}
+
+.panel {
+    background: #12141b;
+    border: 1px solid var(--line);
+    border-radius: 17px;
+    padding: 22px;
+    min-width: 0;
+    box-shadow: 0 14px 35px #0002;
+}
+
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.panel-heading h2 {
+    font-size: 21px;
+    margin: 3px 0;
+}
+
+.panel-heading p { font-size: 12px; }
+
+.step-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: #38251e;
+    color: var(--orange);
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+/* ============================================================
+   FORMULÁRIO — CAMPOS
+   ============================================================ */
+.field {
+    display: grid;
+    gap: 6px;
+    margin-bottom: 15px;
+    min-width: 0;
+}
+
+.field label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #e5e6eb;
+}
+
+.field input,
+.field textarea {
+    width: 100%;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 11px 12px;
+    color: #fff;
+    outline: none;
+    min-width: 0;
+}
+
+.field textarea {
+    resize: vertical;
+    line-height: 1.5;
+}
+
+.field input:focus,
+.field textarea:focus {
+    border-color: var(--orange);
+    box-shadow: 0 0 0 3px #ff6b1a20;
+}
+
+.field input::placeholder,
+.field textarea::placeholder { color: #707586; }
+
+.field small {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px;
+}
+
+.slug-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    overflow: hidden;
+}
+
+.slug-wrap span {
+    padding: 0 10px;
+    color: var(--muted);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.slug-wrap input {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+}
+
+.slug-wrap:focus-within {
+    border-color: var(--orange);
+    box-shadow: 0 0 0 3px #ff6b1a20;
+}
+
+.subsection {
+    font-size: 12px;
+    font-weight: 800;
+    color: #f4b18a;
+    border-top: 1px solid var(--line);
+    padding: 17px 0 13px;
+    margin-top: 5px;
+}
+
+.subsection i { margin-right: 7px; }
+
+.checkline {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #cbd0dc;
+    font-size: 12px;
+    margin: 3px 0 18px;
+}
+
+.checkline input {
+    accent-color: var(--orange);
+    width: 16px;
+    height: 16px;
+}
+
+.form-actions {
+    display: flex;
+    gap: 9px;
+    flex-wrap: wrap;
+}
+
+/* ============================================================
+   BOTÕES
+   ============================================================ */
+.btn {
+    border: 1px solid transparent;
+    border-radius: 9px;
+    padding: 11px 14px;
+    font-weight: 800;
+    font-size: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: .2s;
+    text-decoration: none;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.08);
+}
+
+.primary {
+    background: var(--orange);
+    color: #17100b;
+}
+
+.secondary {
+    background: var(--panel2);
+    color: var(--text);
+    border-color: var(--line);
+}
+
+.full {
+    width: 100%;
+    margin-top: 9px;
+}
+
+/* ============================================================
+   COLUNA LATERAL / PRÉ-VISUALIZAÇÃO
+   ============================================================ */
+.side-column {
+    display: grid;
+    gap: 18px;
+}
+
+.preview-panel iframe {
+    display: block;
+    width: 100%;
+    height: 620px;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    background: #090a0e;
+}
+
+/* ============================================================
+   EXPORTAÇÃO / STATUS
+   ============================================================ */
+.export-note {
+    display: flex;
+    gap: 11px;
+    align-items: center;
+    padding: 12px;
+    border: 1px solid #285a43;
+    background: #14251e;
+    border-radius: 10px;
+    color: #c9e9d8;
+    font-size: 11px;
+}
+
+.export-note i {
+    font-size: 21px;
+    color: var(--green);
+}
+
+.status {
+    font-size: 11px;
+    color: var(--muted);
+    margin: 12px 0 0;
+    min-height: 34px;
+}
+
+.status.error { color: #ff9b8e; }
+
+.status.success { color: var(--green); }
+
+/* ============================================================
+   RASCUNHOS
+   ============================================================ */
+.draft-list {
+    display: grid;
+    gap: 8px;
+}
+
+.draft-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 10px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 9px;
+}
+
+.draft-name {
+    min-width: 0;
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 12px;
+}
+
+.draft-row button {
+    border: 0;
+    background: transparent;
+    color: #f4b18a;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.muted {
+    color: var(--muted);
+    font-size: 11px;
+    margin: 0;
+}
+
+/* ============================================================
+   RODAPÉ
+   ============================================================ */
+
+  /* Footer */
+        .footer {
+            margin-top: 3rem;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+            animation: fadeInUp 1.5s ease-out 2s both;
+        }
+
+        .footer span {
+            color: #ff6b1a;
+            font-weight: bold;
+        }
+
+/* ============================================================
+   RESPONSIVO — 980px
+   ============================================================ */
+@media (max-width: 980px) {
+    .workspace { grid-template-columns: 1fr; }
+    .side-column { grid-template-columns: 1fr 1fr; }
+    .preview-panel { grid-column: 1 / -1; }
+    .preview-panel iframe { height: 540px; }
+}
+
+/* ============================================================
+   RESPONSIVO — 620px
+   ============================================================ */
+@media (max-width: 620px) {
+    .topbar {
+        align-items: flex-start;
+        padding: 12px 16px;
+    }
+    .top-actions {
+        gap: 8px;
+        justify-content: flex-end;
+    }
+    .top-link { font-size: 10px; }
+    .shell { padding: 25px 14px; }
+    .panel { padding: 17px; }
+    .field-row,
+    .side-column { grid-template-columns: 1fr; }
+    .preview-panel { grid-column: auto; }
+    .preview-panel iframe { height: 520px; }
+    .form-actions .btn { flex: 1; }
+    .notice { font-size: 12px; }
+}
+
+/* ============================================================
+   EDITOR DE PÁGINAS JÁ CADASTRADAS
+   ============================================================ */
+#importPageBtn:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+.edit-existing-panel .status { margin-top: 12px; }
+
+.edit-existing-panel select {
+    width: 100%;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 11px 12px;
+    color: #fff;
+    outline: none;
+    min-width: 0;
+}
+
+.edit-existing-panel select:focus {
+    border-color: var(--orange);
+    box-shadow: 0 0 0 3px #ff6b1a20;
+}
+
+.edit-existing-panel select:disabled {
+    opacity: .65;
+    cursor: not-allowed;
+}
+
+.page-select-field { margin-top: 14px; }

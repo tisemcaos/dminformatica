@@ -1,0 +1,115 @@
+/* ==========================================================================
+   PÁGINA DE ARTIGOS (artigos.css)
+   ========================================================================== */
+
+.artigo-hero-glass {
+    background: rgba(18, 18, 18, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(16px);
+    border-radius: 24px;
+    padding: 35px 30px;
+    text-align: center;
+    margin-bottom: 30px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+}
+.artigo-hero-glass h1 { font-size: 2.8rem; font-weight: 800; margin: 10px 0; }
+.artigo-hero-glass h1 span {
+    color: var(--orange-primary, #ff6b1a);
+    text-shadow: 0 0 20px rgba(255, 107, 26, 0.4);
+}
+.artigo-hero-glass p { color: #a0a0a0; font-size: 1rem; max-width: 650px; margin: 0 auto; }
+
+/* FILTROS */
+.filter-wrapper {
+    display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+    gap: 15px; max-width: 900px; margin: 0 auto 20px; width: 100%;
+}
+.input-search-box { position: relative; flex: 2; min-width: 280px; }
+.input-search-box .search-icon {
+    position: absolute; left: 18px; top: 50%; transform: translateY(-50%);
+    color: var(--orange-primary, #ff6b1a); font-size: 1rem;
+}
+.filter-wrapper .busca {
+    width: 100%; background: rgba(18, 18, 18, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.12); color: #fff;
+    padding: 15px 20px 15px 48px; border-radius: 30px; font-size: 0.95rem;
+    outline: none; transition: all 0.3s ease; backdrop-filter: blur(10px);
+}
+.filter-wrapper .busca:focus,
+.select-dark:focus {
+    border-color: var(--orange-primary, #ff6b1a);
+    box-shadow: 0 0 20px rgba(255, 107, 26, 0.35);
+}
+.select-dark {
+    background: rgba(18, 18, 18, 0.85); color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 15px 48px 15px 20px; border-radius: 30px;
+    font-size: 0.95rem; font-weight: 600; outline: none; cursor: pointer;
+    transition: all 0.3s ease; flex: 1; min-width: 220px;
+    appearance: none; -webkit-appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff6b1a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat; background-position: right 18px center; background-size: 16px;
+    backdrop-filter: blur(10px);
+}
+.select-dark option { background: #111; color: #fff; }
+
+.contador { text-align: center; color: #888; font-size: 0.9rem; font-weight: 600; margin-bottom: 25px; }
+
+/* GRID E CARDS */
+.artigo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 25px;
+}
+.artigo-card {
+    background: rgba(18, 18, 18, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px; overflow: hidden; backdrop-filter: blur(12px);
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex; flex-direction: column;
+}
+.artigo-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--orange-primary, #ff6b1a);
+    box-shadow: 0 12px 30px rgba(255, 107, 26, 0.3);
+}
+.artigo-thumb-wrapper {
+    position: relative; width: 100%; aspect-ratio: 16/9; overflow: hidden; background: #000;
+}
+.artigo-thumb-wrapper img {
+    width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;
+}
+.artigo-card:hover .artigo-thumb-wrapper img { transform: scale(1.06); }
+
+.artigo-tag {
+    position: absolute; top: 12px; left: 12px;
+    font-size: 0.72rem; font-weight: 800; text-transform: uppercase;
+    color: #fff; background: var(--orange-primary, #ff6b1a);
+    padding: 4px 10px; border-radius: 12px;
+}
+.artigo-info { padding: 20px; display: flex; flex-direction: column; flex-grow: 1; }
+.artigo-date { font-size: 0.78rem; color: #888; margin-bottom: 8px; }
+.artigo-date i { color: var(--orange-primary, #ff6b1a); margin-right: 4px; }
+.artigo-info h3 { font-size: 1.1rem; font-weight: 700; color: #fff; margin-bottom: 10px; line-height: 1.4; }
+.artigo-info p { font-size: 0.85rem; color: #a0a0a0; line-height: 1.5; margin-bottom: 18px; }
+
+.btn-read-artigo {
+    margin-top: auto; display: flex; align-items: center; justify-content: center; gap: 8px;
+    background: var(--orange-primary, #ff6b1a); color: #fff; text-decoration: none;
+    font-weight: 700; font-size: 0.9rem; padding: 12px; border-radius: 25px;
+    transition: all 0.3s ease; min-height: 44px;
+}
+.btn-read-artigo:hover { background: #ff8c42; box-shadow: 0 0 15px rgba(255, 107, 26, 0.5); }
+.btn-read-artigo.is-disabled { background: #333; color: #888; pointer-events: none; }
+
+.artigo-skeleton, .catalog-empty {
+    grid-column: 1 / -1; text-align: center; color: #a0a0a0; padding: 40px 20px;
+}
+
+@media (max-width: 768px) {
+    .artigo-hero-glass { padding: 25px 15px; }
+    .artigo-hero-glass h1 { font-size: 2rem; }
+    .filter-wrapper { flex-direction: column; gap: 12px; }
+    .input-search-box, .select-dark { width: 100%; min-width: 100%; font-size: 16px; }
+    .artigo-grid { grid-template-columns: 1fr; }
+}

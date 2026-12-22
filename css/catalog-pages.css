@@ -1,0 +1,514 @@
+
+/* ==========================================================================
+   DM INFORMÁTICA - CATÁLOGO DE PROGRAMAS E DOWNLOADS
+   Layout inspirado na página videos.html
+   ========================================================================== */
+
+/* CONTAINER PRINCIPAL */
+
+.catalog-page {
+    width: min(1120px, calc(100% - 40px));
+    margin: 0 auto;
+    padding: 105px 0 100px;
+    min-height: 100vh;
+    position: relative;
+    z-index: 1;
+}
+
+/* ==========================================================================
+   BANNER PRINCIPAL
+   ========================================================================== */
+
+.catalog-hero {
+    background: rgba(18, 18, 18, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(16px);
+    border-radius: 24px;
+    padding: 35px 30px;
+    text-align: center;
+    margin-bottom: 30px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+}
+
+.catalog-kicker {
+    color: var(--orange-primary, #ff6b1a);
+    letter-spacing: .15em;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.catalog-hero h1 {
+    font-size: 2.8rem;
+    font-weight: 800;
+    margin: 10px 0;
+}
+
+.catalog-hero h1 span {
+    color: var(--orange-primary, #ff6b1a);
+    text-shadow: 0 0 20px rgba(255, 107, 26, 0.4);
+}
+
+.catalog-hero p {
+    color: #a0a0a0;
+    font-size: 1rem;
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+/* ==========================================================================
+   PESQUISA
+   ========================================================================== */
+
+.catalog-filters {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: min(850px, 100%);
+    margin: 28px auto 0;
+}
+
+.catalog-search {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1 1 0;
+    min-width: 0;
+    width: auto;
+    margin: 0;
+    padding: 0 20px;
+    background: rgba(18, 18, 18, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 30px;
+    transition: all .3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.catalog-search:focus-within {
+    border-color: var(--orange-primary, #ff6b1a);
+    box-shadow: 0 0 20px rgba(255, 107, 26, 0.35);
+}
+
+.catalog-search > i {
+    color: var(--orange-primary, #ff6b1a);
+    font-size: 1rem;
+}
+
+.catalog-search input {
+    width: 100%;
+    padding: 15px 0;
+    background: transparent;
+    border: 0;
+    outline: none;
+    color: #ffffff;
+    font-size: .95rem;
+}
+
+.catalog-search input::placeholder {
+    color: #888888;
+}
+
+/* SELECT DE CATEGORIAS */
+
+.catalog-filter-wrapper {
+    position: relative;
+    flex: 0 0 275px;
+    min-width: 220px;
+}
+
+.catalog-filter-wrapper::after {
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    position: absolute;
+    right: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--orange-primary, #ff6b1a);
+    pointer-events: none;
+    font-size: .75rem;
+}
+
+.select-dark {
+    background: rgba(18, 18, 18, 0.85);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 15px 20px;
+    border-radius: 30px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    outline: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    flex: 1;
+    min-width: 220px;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff6b1a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 18px center;
+    background-size: 16px;
+    padding-right: 48px;
+    backdrop-filter: blur(10px);
+}
+
+.select-dark:focus {
+    box-shadow: 0 0 20px rgba(255, 107, 26, .3);
+}
+
+.select-dark option {
+    color: #f5f5f5;
+    background: #171717;
+}
+
+/* CONTADOR */
+
+.catalog-count {
+    text-align: center;
+    color: #888888;
+    font-size: .9rem;
+    font-weight: 600;
+    margin: 22px 0 25px;
+}
+
+/* ==========================================================================
+   GRID E CARDS
+   ========================================================================== */
+
+.catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 25px;
+}
+
+.catalog-card {
+    background: rgba(18, 18, 18, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    overflow: hidden;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: all .35s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.catalog-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--orange-primary, #ff6b1a);
+    box-shadow: 0 12px 30px rgba(255, 107, 26, 0.3);
+}
+
+/* ==========================================================================
+   IMAGEM OU ÍCONE DO PROGRAMA
+   ========================================================================== */
+
+.catalog-thumb-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: linear-gradient(145deg, #24242a, #101010);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.catalog-thumb-wrapper img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .5s ease;
+}
+
+.catalog-card:hover .catalog-thumb-wrapper img {
+    transform: scale(1.06);
+}
+
+/* ÍCONE PADRÃO */
+
+.catalog-thumb-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    color: var(--orange-primary, #ff6b1a);
+    font-size: 4rem;
+    background:
+        radial-gradient(
+            circle,
+            rgba(255, 107, 26, 0.15),
+            transparent 65%
+        );
+}
+
+.catalog-thumb-icon i {
+    filter: drop-shadow(0 0 15px rgba(255, 107, 26, 0.35));
+}
+
+
+/* IDENTIFICAÇÃO DA PLATAFORMA */
+.catalog-card-tags {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 12px;
+}
+
+.catalog-card .catalog-card-tags .category {
+    margin-bottom: 0;
+}
+
+.catalog-platform {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 9px;
+    border-radius: 12px;
+    font-size: .72rem;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: .02em;
+}
+
+.catalog-platform-android {
+    color: #4ade80;
+    background: rgba(74, 222, 128, .12);
+    border: 1px solid rgba(74, 222, 128, .3);
+}
+
+.catalog-platform-windows {
+    color: #60a5fa;
+    background: rgba(96, 165, 250, .12);
+    border: 1px solid rgba(96, 165, 250, .3);
+}
+
+/* ==========================================================================
+   INFORMAÇÕES DO CARD
+   ========================================================================== */
+
+.catalog-info {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.catalog-card .category {
+    font-size: .72rem;
+    font-weight: 800;
+    color: var(--orange-primary, #ff6b1a);
+    background: rgba(255, 107, 26, 0.12);
+    border: 1px solid rgba(255, 107, 26, 0.25);
+    padding: 4px 10px;
+    border-radius: 12px;
+    align-self: flex-start;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+}
+
+.catalog-card h2 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0 0 10px;
+    line-height: 1.4;
+}
+
+.catalog-card p {
+    font-size: .85rem;
+    color: #a0a0a0;
+    line-height: 1.5;
+    margin: 0 0 18px;
+}
+
+.catalog-card .meta {
+    font-size: .78rem;
+    color: #888888;
+    margin-top: auto;
+    margin-bottom: 15px;
+}
+
+/* ==========================================================================
+   BOTÃO DE ACESSO / DOWNLOAD
+   ========================================================================== */
+
+.catalog-action {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 44px;
+    background: var(--orange-primary, #ff6b1a);
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: .9rem;
+    padding: 12px;
+    border-radius: 25px;
+    transition: all .3s ease;
+}
+
+.catalog-action:hover {
+    background: #ff8c42;
+    box-shadow: 0 0 15px rgba(255, 107, 26, 0.5);
+}
+
+.catalog-action i {
+    transition: transform .3s ease;
+}
+
+.catalog-action:hover i {
+    transform: translateX(3px);
+}
+
+/* ==========================================================================
+   MENSAGEM SEM RESULTADOS
+   ========================================================================== */
+
+.catalog-empty {
+    grid-column: 1 / -1;
+    border: 1px dashed rgba(255, 255, 255, 0.15);
+    border-radius: 20px;
+    text-align: center;
+    padding: 45px 20px;
+    color: #a0a0a0;
+    background: rgba(18, 18, 18, 0.6);
+}
+
+/* ==========================================================================
+   ÁREA DE SUPORTE
+   ========================================================================== */
+
+.catalog-help {
+    margin-top: 34px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(18, 18, 18, 0.8);
+    backdrop-filter: blur(12px);
+    border-radius: 18px;
+    padding: 20px;
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.catalog-help > i {
+    font-size: 23px;
+    color: var(--orange-primary, #ff6b1a);
+}
+
+.catalog-help b {
+    color: #ffffff;
+}
+
+.catalog-help p {
+    margin: 3px 0 0;
+    color: #a0a0a0;
+    font-size: 12px;
+}
+
+.catalog-help a {
+    margin-left: auto;
+    color: #ffad7e;
+    text-decoration: none;
+    white-space: nowrap;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.catalog-help a:hover {
+    color: #ffffff;
+}
+
+/* WHATSAPP */
+
+.whatsapp-fab {
+    z-index: 4;
+}
+
+/* ==========================================================================
+   RESPONSIVIDADE
+   ========================================================================== */
+
+@media (max-width: 768px) {
+
+    .catalog-page {
+        padding-top: 90px;
+    }
+
+    .catalog-hero {
+        padding: 25px 15px;
+    }
+
+    .catalog-hero h1 {
+        font-size: 2rem;
+    }
+
+    .catalog-filters {
+        width: 100%;
+    }
+
+    .catalog-search {
+        width: auto;
+    }
+
+    .catalog-search input {
+        font-size: 16px;
+    }
+
+    .catalog-filters {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .catalog-search {
+        width: 100%;
+        flex: 1 1 auto;
+    }
+
+    .catalog-filter-wrapper {
+        flex: 1 1 auto;
+        min-width: 0;
+        width: 100%;
+    }
+
+    .catalog-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+}
+
+@media (max-width: 560px) {
+
+    .catalog-page {
+        width: calc(100% - 28px);
+        padding-top: 85px;
+    }
+
+    .catalog-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .catalog-thumb-wrapper {
+        aspect-ratio: 16 / 9;
+    }
+
+    .catalog-help {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .catalog-help a {
+        margin-left: 38px;
+    }
+}

@@ -1,0 +1,592 @@
+:root {
+    --azul: #142b49;
+    --azul-claro: #1769aa;
+    --laranja: #f47721;
+    --cinza: #f1f4f8;
+    --borda: #222;
+    --verde: #337e49;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    padding: 25px;
+    background: #050505;
+    color: #fff;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #171717;
+}
+
+.container { max-width: 1100px; margin: auto; position: relative; z-index: 1; }
+#particlesCanvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+
+.topo-pagina {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.topo-pagina h1 {
+    color: #fff;
+    margin: 0 0 6px;
+    font-size: 26px;
+}
+
+.topo-pagina p { margin: 0; color: #b8c0cc; font-size: 13px; }
+
+.botoes { display: flex; flex-wrap: wrap; gap: 10px; }
+
+button {
+    border: none;
+    border-radius: 7px;
+    padding: 12px 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-imprimir { color: white; background: var(--laranja);border: 1px solid #ccd4df;  }
+.btn-limpar { color: var(--azul); background: white; border: 1px solid #f47721; }
+.btn-adicionar { color: white; background: var(--laranja); padding: 9px 13px;border: 1px solid #ccd4df;  }
+button:hover { filter: brightness(1.2); }
+
+.folha {
+    background: white;
+    border: 1px solid #bbb;
+    padding: 14px;
+    box-shadow: 0 5px 25px #0000000c;
+}
+
+.cabecalho {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border: 1px solid var(--borda);
+}
+
+.identidade {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 12px;
+    border-right: 1px solid var(--borda);
+}
+
+.logo { min-width: 105px; text-align: center; color: var(--laranja); font-weight: 900; }
+.logo .dm { display: block; font-size: 43px; letter-spacing: -5px; }
+.logo .informatica { display: block; font-size: 12px; letter-spacing: 1px; }
+
+.empresa h2 { font-size: 17px; margin: 0 0 7px; }
+.empresa p { font-size: 11px; font-weight: bold; margin: 5px 0; }
+.empresa small { display: block; font-size: 9px; line-height: 1.5; }
+
+.dados-orcamento { padding: 9px; display: flex; flex-direction: column; gap: 7px; }
+
+.opcoes-tipo {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+input[type="checkbox"], input[type="radio"] { accent-color: var(--azul); }
+
+.vias { display: flex; gap: 15px; font-size: 11px; }
+
+.datas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border: 1px solid #777;
+}
+
+.datas label {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    gap: 5px;
+    padding: 5px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.datas label + label { border-left: 1px solid #777; }
+
+.numero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+.numero input { width: 90px; text-align: right; font-weight: bold; }
+
+.cliente {
+    margin-top: 7px;
+    border: 1px solid var(--borda);
+    display: grid;
+    grid-template-columns: 1.05fr .62fr .78fr 1.25fr;
+}
+
+.campo {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 6px;
+    min-width: 0;
+    min-height: 29px;
+    border-right: 1px solid #777;
+    border-bottom: 1px solid #777;
+}
+
+.campo label { font-size: 11px; font-weight: bold; white-space: nowrap; }
+
+.campo input, .campo select {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 11px;
+}
+
+.campo.completo { grid-column: 1 / -1; }
+.campo:last-child { border-right: 0; }
+
+.titulo-itens {
+    margin: 12px 0 0;
+    padding: 7px;
+    background: var(--azul);
+    color: white;
+    font-size: 12px;
+}
+
+.tabela-container { width: 100%; overflow-x: auto; }
+
+.tabela-itens { width: 100%; border-collapse: collapse; table-layout: fixed; }
+
+.tabela-itens th {
+    background: #e7e7e7;
+    font-size: 11px;
+    padding: 7px 4px;
+    border: 1px solid #555;
+}
+
+.tabela-itens td { height: 32px; border: 1px solid #777; padding: 2px 5px; }
+
+.tabela-itens .col-qtd { width: 60px; }
+.tabela-itens .col-preco { width: 115px; }
+.tabela-itens .col-total { width: 115px; }
+.tabela-itens .col-excluir { width: 35px; }
+
+.tabela-itens td input, .tabela-itens td select {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 11px;
+}
+
+.tabela-itens td input[type="number"] { text-align: center; }
+.tabela-itens td .valor { text-align: right; }
+
+.tabela-itens td output {
+    display: block;
+    text-align: right;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.remover {
+    background: transparent;
+    color: #c62828;
+    padding: 3px;
+    font-size: 18px;
+    width: 100%;
+}
+
+.controles-itens {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 8px 0;
+}
+
+.controles-itens small { color: #687386; font-size: 10px; }
+
+.resumo {
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    border: 1px solid var(--borda);
+    margin-top: 5px;
+}
+
+.observacoes { padding: 10px; border-right: 1px solid var(--borda); }
+.observacoes label { display: block; font-size: 11px; font-weight: bold; margin-bottom: 7px; }
+.observacoes textarea {
+    width: 100%;
+    resize: vertical;
+    border: 1px solid #bbb;
+    padding: 7px;
+    min-height: 55px;
+    font-family: inherit;
+    font-size: 11px;
+}
+
+.pagamentos { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 7px; }
+.pagamentos label { display: flex; align-items: center; gap: 3px; font-weight: normal; }
+
+.valores { display: flex; flex-direction: column; }
+
+.linha-valor {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    border-bottom: 1px solid #bbb;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.linha-valor input {
+    width: 105px;
+    text-align: right;
+    padding: 5px;
+    border: 1px solid #bbb;
+    border-radius: 3px;
+    font-family: inherit;
+}
+
+.linha-valor.total { background: #e5e5e5; font-size: 15px; }
+.linha-valor.total output { font-size: 19px; }
+
+.assinaturas {
+    display: grid;
+    grid-template-columns: 1.5fr 0.8fr;
+    border: 1px solid var(--borda);
+    border-top: none;
+}
+
+.recebimento { padding: 10px; border-right: 1px solid var(--borda); }
+.recebimento strong { display: block; text-align: center; font-size: 10px; margin-bottom: 8px; }
+
+.data-pagamento {
+    display: grid;
+    grid-template-columns: 125px 1fr;
+    border-top: 1px solid #777;
+    border-bottom: 1px solid #777;
+    font-size: 10px;
+}
+
+.data-pagamento label {
+    display: flex;
+    flex-direction: column;
+    padding: 5px;
+    gap: 4px;
+    border-right: 1px solid #777;
+    font-weight: bold;
+}
+
+.data-pagamento input { width: 100%; border: none; font-size: 10px; }
+
+.identificacao { text-align: center; align-self: center; font-size: 10px; }
+
+.assinatura {
+    position: relative;
+    height: 43px;
+    margin: 9px 8px 0;
+    border-bottom: 1px solid #222;
+}
+
+.assinatura span {
+    position: absolute;
+    bottom: 3px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 10px;
+}
+
+.pagamento { padding: 10px; text-align: center; }
+.pagamento h3 { font-size: 13px; margin: 0 0 10px; }
+
+.qr-area {
+    width: 100px;
+    height: 100px;
+    border: 1px dashed #999;
+    margin: 8px auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: #777;
+    font-size: 11px;
+    background: repeating-linear-gradient(45deg, #fff, #fff 4px, #eee 4px, #eee 6px);
+}
+
+.pagamento label {
+    display: block;
+    text-align: left;
+    font-size: 10px;
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+.pagamento input {
+    width: 100%;
+    padding: 5px;
+    margin-top: 4px;
+    font-size: 10px;
+    border: 1px solid #bbb;
+}
+
+.rodape { text-align: center; font-size: 9px; color: #555; padding-top: 8px; }
+
+@media (max-width: 700px) {
+    body { padding: 10px; }
+    .topo-pagina { flex-direction: column; align-items: stretch; }
+    .cabecalho { grid-template-columns: 1fr; }
+    .identidade { border-right: none; border-bottom: 1px solid #222; }
+    .cliente { grid-template-columns: 1fr 1fr; }
+    .campo.completo { grid-column: 1 / -1; }
+    .resumo, .assinaturas { grid-template-columns: 1fr; }
+    .observacoes, .recebimento { border-right: none; border-bottom: 1px solid #222; }
+    .valores { border-top: 1px solid #222; }
+    .tabela-itens .col-preco, .tabela-itens .col-total { width: 90px; }
+}
+
+@media print {
+    @page { size: A4 portrait; margin: 7mm; }
+    body { padding: 0; background: white; color:#171717; font-family: Arial, sans-serif; }
+    #particlesCanvas { display:none; }
+    .container { max-width: none; }
+    .no-print, .topo-pagina, .controles-itens, .col-excluir { display: none !important; }
+    .folha { padding: 4px; border: 1px solid #111; box-shadow: none; }
+    .cabecalho { min-height: 90px; }
+    .identidade { padding: 5px; gap: 8px; }
+    .logo .dm { font-size: 35px; }
+    .empresa h2 { font-size: 14px; }
+    .campo { min-height: 23px; padding: 2px 4px; }
+    .campo input, .campo select { font-size: 9px; }
+    .tabela-itens th { padding: 4px 3px; font-size: 9px; }
+    .tabela-itens td { height: 23px; }
+    .tabela-itens td input, .tabela-itens td select, .tabela-itens td output { font-size: 9px; }
+    .resumo { grid-template-columns: 1fr 230px; }
+    .linha-valor { padding: 6px; }
+    .assinaturas { min-height: 125px; }
+    input, select, textarea { color: #000 !important; }
+    input[type="checkbox"], input[type="radio"] { appearance: auto; }
+    .campo, .cabecalho, .resumo, .assinaturas, .tabela-itens tr { break-inside: avoid; }
+}
+/* Ajustes de distribuição dos dados do cliente */
+.campo-telefone { grid-column: 4; grid-row: 3; }
+.campo-celular { grid-column: 1 / 2; grid-row: 4; }
+.campo-email { grid-column: 2 / 5; grid-row: 4; }
+.campo-tipo { grid-column: 1 / 2; grid-row: 5; }
+.campo-marca { grid-column: 2 / 3; grid-row: 5; }
+.campo-acessorios { grid-column: 3 / 5; grid-row: 5; }
+.campo-tipo, .campo-marca { max-width: 100%; }
+.campos-desconto { display:flex; align-items:center; gap:7px; }
+.campos-desconto label { display:flex; align-items:center; gap:3px; white-space:nowrap; }
+.campos-desconto input { width:72px; }
+.assinatura .visto-assinatura {
+    position:absolute; left:0; right:0; bottom:12px; text-align:center;
+    font-family:"Segoe Script", "Brush Script MT", cursive;
+    font-size:25px; font-style:italic; font-weight:600; color:#172b52;
+    transform:rotate(-5deg);
+}
+.assinatura .visto-legenda { position:absolute; left:0; right:0; bottom:2px; text-align:center; font-size:9px; }
+.pagamento { min-width:0; }
+.qr-area { width:164px; height:164px; border:0; background:#fff; display:flex; align-items:center; justify-content:center; margin:8px auto; }
+.qr-area img, .qr-area canvas { max-width:100%; height:auto; }
+#pixStatus { display:block; font-size:9px; color:#444; }
+@media (max-width:700px) {
+  .cliente { grid-template-columns:1fr 1fr; }
+  .campo-telefone,.campo-celular,.campo-email,.campo-tipo,.campo-marca,.campo-acessorios { grid-column:auto; grid-row:auto; }
+  .campo-email,.campo-acessorios { grid-column:1 / -1; }
+}
+
+
+/* QR Code do site no cabeçalho: ocupa somente a área livre à direita dos dados da empresa. */
+.identidade { min-width: 0; }
+.qr-site {
+    flex: 0 0 88px;
+    margin-left: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    color: #333;
+    text-decoration: none;
+    font-size: 8px;
+    text-align: center;
+}
+.qr-site-imagem {
+    position: relative;
+    width: 76px;
+    height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+}
+.qr-site-imagem canvas, .qr-site-imagem img:not(.qr-site-logo) {
+    width: 76px !important;
+    height: 76px !important;
+}
+.qr-site-imagem .qr-site-logo {
+    position: absolute;
+    z-index: 2;
+    width: 19px;
+    height: 19px;
+    object-fit: contain;
+    padding: 2px;
+    background: #fff;
+    border-radius: 3px;
+}
+.qr-site small { font-size: 8px; color: #333; white-space: nowrap; }
+
+/* Assinaturas lado a lado, sem a linha de data de pagamento. */
+.assinaturas-linhas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 16px;
+}
+.assinaturas-linhas .assinatura {
+    height: 48px;
+    margin: 0 4px;
+}
+@media (max-width: 700px) {
+    .qr-site { flex-basis: 78px; }
+    .qr-site-imagem, .qr-site-imagem canvas,
+    .qr-site-imagem img:not(.qr-site-logo) { width: 66px !important; height: 66px !important; }
+    .assinaturas-linhas { gap: 8px; }
+}
+@media print {
+    .qr-site { flex-basis: 82px; }
+    .qr-site-imagem, .qr-site-imagem canvas,
+    .qr-site-imagem img:not(.qr-site-logo) { width: 70px !important; height: 70px !important; }
+}
+
+
+/* Revisão de impressão: distribuição equilibrada e conteúdo dentro da folha A4. */
+@media print {
+    @page { size: A4 portrait; margin: 5mm; }
+    html, body { width: 100%; margin: 0 !important; padding: 0 !important; background: #fff !important; }
+    body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .container { width: 100%; max-width: none !important; margin: 0 !important; }
+    .folha { width: 100%; padding: 3mm !important; margin: 0 !important; border: 1px solid #222; box-shadow: none !important; }
+
+    /* (1) Mais espaço horizontal para logo e QR do site; cabeçalho mais compacto. */
+    .cabecalho { grid-template-columns: minmax(0, 1.28fr) minmax(0, .92fr) !important; min-height: 0 !important; }
+    .identidade { min-width: 0; padding: 4px !important; gap: 6px !important; }
+    .identidade > .logo { flex: 0 0 88px; min-width: 88px; }
+    .identidade > .logo img { display: block; width: 88px !important; max-width: 88px; height: auto; object-fit: contain; }
+    .empresa { min-width: 0; flex: 1 1 auto; }
+    .empresa h2 { font-size: 12px !important; margin-bottom: 4px; }
+    .empresa p { font-size: 9px !important; }
+    .empresa small { font-size: 7px !important; line-height: 1.3; }
+    .qr-site { flex: 0 0 62px !important; width: 62px; gap: 1px; font-size: 7px; }
+    .qr-site-imagem, .qr-site-imagem canvas,
+    .qr-site-imagem img:not(.qr-site-logo) { width: 58px !important; height: 58px !important; }
+    .qr-site-imagem .qr-site-logo { width: 16px; height: 16px; }
+    .qr-site small { font-size: 6px; }
+    .dados-orcamento { min-width: 0; padding: 5px !important; gap: 4px !important; }
+    .opcoes-tipo { font-size: 9px !important; gap: 2px; }
+    .vias { gap: 7px !important; font-size: 8px !important; }
+    .datas label { padding: 3px !important; gap: 2px; font-size: 8px !important; }
+    .datas input { min-width: 0; width: 100%; font-size: 8px !important; }
+    .numero { font-size: 9px !important; }
+    .numero input { width: 62px !important; font-size: 9px !important; }
+
+    /* (2) Evita que os campos de desconto e os totais ultrapassem a coluna. */
+    .resumo { grid-template-columns: minmax(0, 1fr) 190px !important; }
+    .observacoes, .valores { min-width: 0 !important; }
+    .observacoes { padding: 6px !important; }
+    .observacoes textarea { min-height: 43px !important; height: 43px; resize: none; font-size: 9px !important; }
+    .linha-valor { min-width: 0; gap: 4px !important; padding: 6px !important; font-size: 9px !important; }
+    .linha-valor.total { font-size: 12px !important; }
+    .linha-valor.total output { font-size: 15px !important; }
+    .desconto-duplo { align-items: flex-start; }
+    .campos-desconto { min-width: 0; gap: 3px !important; }
+    .campos-desconto label { gap: 2px !important; font-size: 8px; }
+    .campos-desconto input { width: 48px !important; min-width: 0; padding: 3px !important; font-size: 8px !important; }
+
+    /* (3) Assinaturas com altura e alinhamento próprios, sem comprimir a assinatura manuscrita. */
+    .assinaturas { grid-template-columns: minmax(0, 1.45fr) minmax(0, .75fr) !important; min-height: 118px !important; }
+    .recebimento { min-width: 0; padding: 8px !important; }
+    .recebimento strong { font-size: 9px !important; margin-bottom: 10px !important; }
+    .assinaturas-linhas { grid-template-columns: 1fr 1fr; gap: 12px !important; margin-top: 18px !important; }
+    .assinaturas-linhas .assinatura { height: 53px !important; margin: 0 3px !important; }
+    .assinatura span { font-size: 8px; }
+    .assinatura .visto-assinatura { bottom: 10px !important; font-family: 'Allura', cursive !important; font-size: 35px !important; font-weight: 400 !important; font-style: normal !important; letter-spacing: .2px; line-height: 1; transform: rotate(-5deg) !important; white-space: nowrap; }
+    .assinatura .visto-legenda { font-size: 8px !important; bottom: 1px !important; }
+    .pagamento { min-width: 0; padding: 7px !important; }
+    .pagamento h3 { font-size: 10px !important; margin-bottom: 5px !important; }
+    .qr-area { width: 118px !important; height: 118px !important; margin: 4px auto !important; }
+    .qr-area img, .qr-area canvas { width: 118px !important; height: 118px !important; }
+    #pixStatus { font-size: 7px !important; }
+
+    /* (4) O rodapé externo foi removido do HTML; mantém apenas a identificação discreta da folha. */
+    .rodape { font-size: 7px !important; padding-top: 4px !important; }
+    .campo, .cabecalho, .resumo, .assinaturas, .tabela-itens tr { break-inside: avoid; page-break-inside: avoid; }
+}
+
+/* Assinatura manuscrita também no modo de visualização. */
+.assinatura .visto-assinatura {
+    font-family: 'Allura', 'Segoe Script', 'Brush Script MT', cursive !important;
+    font-size: 34px;
+    font-weight: 400;
+    font-style: normal;
+    letter-spacing: .2px;
+    line-height: 1;
+}
+
+
+/* Ajustes visuais solicitados: identidade centralizada, logo/QR maiores, assinatura original reduzida e rodapé apenas na tela. */
+.identidade { gap: 10px; }
+.identidade > .logo { flex: 0 0 118px; min-width: 118px; }
+.identidade > .logo img { display:block; width:118px; max-width:118px; height:auto; object-fit:contain; }
+.empresa { text-align:center; flex:1 1 auto; min-width:0; }
+.qr-site { flex:0 0 98px; }
+.qr-site-imagem, .qr-site-imagem canvas,
+.qr-site-imagem img:not(.qr-site-logo) { width:86px !important; height:86px !important; }
+.qr-site-imagem .qr-site-logo { width:22px; height:22px; }
+.visto-assinatura-imagem {
+    position:absolute; left:50%; bottom:9px; transform:translateX(-50%);
+    width:145px; max-width:78%; height:auto; max-height:42px; object-fit:contain;
+}
+.footer {
+    max-width:1100px; margin:18px auto 0; padding:12px 8px;
+    text-align:center; color:#929292; font-size:12px;
+}
+.footer p { margin:0; }
+.footer span { color:var(--laranja); font-weight:bold; }
+@media (max-width:700px) {
+    .identidade > .logo { flex-basis:96px; min-width:96px; }
+    .identidade > .logo img { width:96px; max-width:96px; }
+    .qr-site { flex-basis:78px; }
+    .qr-site-imagem, .qr-site-imagem canvas,
+    .qr-site-imagem img:not(.qr-site-logo) { width:68px !important; height:68px !important; }
+}
+@media print {
+    .footer { display:none !important; }
+    .identidade { gap:6px !important; }
+    .identidade > .logo { flex:0 0 104px !important; min-width:104px !important; }
+    .identidade > .logo img { width:104px !important; max-width:104px !important; }
+    .empresa { text-align:center !important; }
+    .qr-site { flex:0 0 76px !important; width:76px !important; }
+    .qr-site-imagem, .qr-site-imagem canvas,
+    .qr-site-imagem img:not(.qr-site-logo) { width:70px !important; height:70px !important; }
+    .qr-site-imagem .qr-site-logo { width:18px !important; height:18px !important; }
+    .assinatura .visto-assinatura-imagem { width:126px !important; max-width:78% !important; max-height:36px !important; bottom:8px !important; }
+}
