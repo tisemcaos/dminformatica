@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#101116">
+    <title>Administração</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/diag-global.css">
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+
+<body>
+
+    <!-- Proteção de acesso (PIN) -->
+    <section id="adminPinGate" class="pin-gate" aria-labelledby="pinTitle">
+        <form id="adminPinForm" class="pin-card" autocomplete="off">
+            <img src="../img/logo.png" alt="DM Informática" class="pin-logo">
+            <span class="pin-eyebrow">ÁREA ADMINISTRATIVA</span>
+            <div class="pin-lock"><i class="fa-solid fa-lock" aria-hidden="true"></i></div>
+            <h1 id="pinTitle">Acesso restrito</h1>
+            <p>Digite seu PIN para acessar o painel de gerenciamento.</p>
+            <label class="sr-only" for="adminPinInput">PIN de acesso</label>
+            <input id="adminPinInput" class="pin-input" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" minlength="8" placeholder="••••••••" autocomplete="off" required>
+            <button class="pin-submit" type="submit"><i class="fa-solid fa-unlock-keyhole"></i> Acessar painel</button>
+            <p id="adminPinError" class="pin-error" role="alert" aria-live="polite"></p>
+            <small class="pin-footnote">© 2027 DM Informática <span><i class="fa-solid fa-fade fa-code"></i> </span> Acesso administrativo</small>
+        </form>
+    </section>
+
+    <div id="adminProtectedContent" hidden>
+
+        <!-- Barra superior -->
+        <header class="topbar">
+            <a class="brand" href="index.html">
+                <img src="../img/logo.png" alt="DM Informática">
+                <span>DM Diagnóstico<small>Administração da biblioteca</small></span>
+            </a>
+            <nav>
+                <a href="index.html"><i class="fa-solid fa-reply"></i> DM Diagnóstico</a>
+                <button type="button" id="adminLogoutBtn" class="admin-logout"><i class="fa-solid fa-right-from-bracket"></i> Sair</button>
+            </nav>
+        </header>
+
+        <main class="container">
+
+            <!-- Título da página -->
+            <div class="page-title">
+				<span class="contact-eyebrow"><i class="fa-solid fa-chart-line "></i> GERENCIAMENTO</span>
+                <h1>Biblioteca de <span>diagnósticos.</span></h1>
+                <p>Importe, valide e exporte os dados técnicos da plataforma.</p>
+            </div>
+
+            <!-- Aviso -->
+            <div class="notice">
+                <i class="fa-solid fa-circle-info"></i>
+                <p>O GitHub Pages é estático: este painel prepara os arquivos para download. Depois, publique os arquivos JSON no repositório.</p>
+            </div>
+
+            <!-- Abas de arquivos -->
+            <div class="admin-tabs">
+                <button class="admin-tab active" data-file="diagnosticos"><i class="fa-solid fa-stethoscope"></i> Diagnósticos</button>
+                <button class="admin-tab" data-file="ferramentas"><i class="fa-solid fa-screwdriver-wrench"></i> Ferramentas</button>
+                <button class="admin-tab" data-file="codigos-erros"><i class="fa-solid fa-triangle-exclamation"></i> Códigos de erros</button>
+                <button class="admin-tab" data-file="modulos"><i class="fa-solid fa-cubes"></i> Módulos</button>
+                <button class="admin-tab" data-file="checklists"><i class="fa-solid fa-list-check"></i> Checklists</button>
+            </div>
+
+            <!-- Barra de ferramentas do admin -->
+            <div class="admin-toolbar">
+                <button id="newDiagnosticBtn" class="btn primary" type="button"><i class="fa-solid fa-plus"></i> Nova ficha técnica</button>
+                <button id="newChecklistBtn" class="btn primary" type="button" hidden><i class="fa-solid fa-plus"></i> Novo checklist</button>
+                <button id="downloadModulesBtn" class="btn ghost" type="button" hidden><i class="fa-solid fa-download"></i> Baixar modulos.json</button>
+                <button id="loadBtn" class="btn ghost"><i class="fa-solid fa-rotate"></i> Recarregar JSON publicado</button>
+                <label class="btn ghost"><i class="fa-solid fa-upload"></i> Importar JSON<input id="importFile" type="file" accept=".json,application/json" hidden></label>
+                <button id="downloadBtn" class="btn primary"><i class="fa-solid fa-download"></i> Baixar JSON</button>
+            </div>
+
+            <label class="editor-label" for="jsonEditor">Conteúdo JSON</label>
+            <textarea id="jsonEditor" spellcheck="false"></textarea>
+
+            <div class="admin-bottom">
+                <span id="status" aria-live="polite">Carregando...</span>
+                <button id="validateBtn" class="btn ghost"><i class="fa-solid fa-check"></i> Validar JSON</button>
+            </div>
+
+        </main>
+
+        <!-- Modal de nova ficha técnica -->
+        <dialog id="diagnosticModal" class="diagnostic-modal">
+            <form id="diagnosticForm">
+
+                <div class="modal-head">
+                    <div>
+                        <span class="eyebrow">CADASTRO TÉCNICO</span>
+                        <h2>Nova ficha técnica</h2>
+                        <p>Preencha os campos. Para listas, use um item por linha. Referências: título | URL | descrição.</p>
+                    </div>
+                    <button type="button" id="closeDiagnosticModal" class="modal-close">✕</button>
+                </div>
+
+                <div class="modal-grid">
+
+                    <label class="form-field full">Título *<input name="title" required></label>
+
+                    <label class="form-field">Módulo existente<select name="moduleId" id="diagnosticModule" required><option value="">Carregando módulos...</option></select></label>
+
+                    <label class="form-field">Novo módulo <span><input type="checkbox" id="createModuleToggle"> Criar módulo</span></label>
+
+                    <div id="newModuleFields" class="modal-grid full" hidden>
+                        <label class="form-field">Nome do módulo *<input id="newModuleTitle"></label>
+                        <label class="form-field">Ícone<input id="newModuleIcon" value="fa-folder"></label>
+                        <label class="form-field full">Descrição<textarea id="newModuleDescription"></textarea></label>
+                    </div>
+
+                    <label class="form-field">Categoria<input name="category"></label>
+                    <label class="form-field">Severidade<select name="severity"><option value="">Não definida</option><option>Baixa</option><option>Média</option><option>Alta</option><option>Crítica</option></select></label>
+
+                    <label class="form-field">Tempo estimado<input name="time"></label>
+                    <label class="form-field full">Resumo *<textarea name="summary" required rows="3"></textarea></label>
+
+                    <label class="form-field full">Palavras-chave (separadas por vírgula)<input name="keywords"></label>
+
+                    <label class="form-field full">Causas (uma por linha: causa | explicação)<textarea name="causes" rows="4"></textarea></label>
+
+                    <label class="form-field full">Testes (um por linha)<textarea name="tests" rows="4"></textarea></label>
+
+                    <label class="form-field full">Procedimentos / ações (um por linha)<textarea name="actions" rows="4"></textarea></label>
+
+                    <label class="form-field full">Ferramentas (uma por linha)<textarea name="tools" rows="3"></textarea></label>
+
+                    <label class="form-field full">Cuidados (um por linha)<textarea name="cautions" rows="3"></textarea></label>
+
+                    <label class="form-field full">Interpretações (resultado | significado | próximo passo)<textarea name="interpretations" rows="3"></textarea></label>
+
+                    <label class="form-field full">Solução / conclusão<textarea name="solution" rows="3"></textarea></label>
+
+                    <label class="form-field full">Vídeo explicativo (URL)<input name="video_search" type="url" placeholder="https://..."></label>
+
+                    <label class="form-field full">Sites e referências (um por linha: título | URL | descrição)<textarea name="references" rows="3"></textarea></label>
+
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" id="cancelDiagnostic" class="btn ghost">Cancelar</button>
+                    <button type="submit" class="btn primary"><i class="fa-solid fa-download"></i> Salvar e baixar JSON</button>
+                </div>
+
+                <p id="diagnosticFormStatus" class="form-status" aria-live="polite"></p>
+
+            </form>
+        </dialog>
+
+        <!-- Modal de novo checklist -->
+        <dialog id="checklistModal" class="diagnostic-modal">
+            <form id="checklistForm">
+
+                <div class="modal-head">
+                    <div>
+                        <span class="eyebrow">ROTINAS DE ATENDIMENTO</span>
+                        <h2>Novo checklist</h2>
+                        <p>Cadastre uma lista de verificação. Informe uma etapa por linha; cada linha será uma caixa de seleção na página pública.</p>
+                    </div>
+                    <button type="button" id="closeChecklistModal" class="modal-close">✕</button>
+                </div>
+
+                <div class="modal-grid">
+
+                    <label class="form-field full">Título *<input name="title" required><small>Nome curto e objetivo que identifique a rotina.</small></label>
+
+                    <label class="form-field">Categoria *<select name="category" required><option value="">Selecione</option><option>Diagnóstico</option><option>Manutenção preventiva</option><option>Validação pós-reparo</option><option>Entrega de equipamentos</option><option>Outra</option></select><small>Grupo em que o checklist aparecerá no filtro.</small></label>
+
+                    <label class="form-field">Tempo estimado<input name="time" placeholder="Ex.: 15–30 minutos"><small>Tempo aproximado para executar todas as etapas.</small></label>
+
+                    <label class="form-field full">Descrição *<textarea name="description" required rows="2"></textarea><small>Explique o objetivo e quando utilizar esta lista.</small></label>
+
+                    <label class="form-field full">Etapas do checklist *<textarea name="items" required rows="9"></textarea><small>Digite uma verificação por linha. Cada linha vira uma caixa marcável pelo técnico.</small></label>
+
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" id="cancelChecklist" class="btn ghost">Cancelar</button>
+                    <button type="submit" class="btn primary"><i class="fa-solid fa-download"></i> Salvar e baixar JSON</button>
+                </div>
+
+                <p id="checklistFormStatus" class="form-status" aria-live="polite"></p>
+
+            </form>
+        </dialog>
+
+    </div><!-- /adminProtectedContent -->
+
+    <!-- Rodapé -->
+    <div class="footer">
+        <p style="margin-top: 0.5rem; color: #888;">
+            © 2027 DM Informática <span><i class="fa-solid fa-fade fa-code"></i> </span>Todos os direitos reservados
+        </p>
+    </div>
+
+    <script src="js/admin-diag-auth.js"></script>
+
+</body>
+
+</html>
