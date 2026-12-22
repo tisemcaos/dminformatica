@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="Examine processos, arquivos abertos, DLLs e consumo de recursos no Windows.">
+    <meta name="theme-color" content="#050505">
+    <title>Process Explorer | DM Informática</title>
+    <link rel="icon" href="../img/logo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --orange: #ff6b1a;
+            --green: #25d366;
+            --bg: #050505;
+            --panel: rgba(18, 18, 18, .88);
+            --muted: #a0a0a0;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: radial-gradient(ellipse at 50% 0, rgba(255, 107, 26, .12), transparent 42%), var(--bg);
+            color: #fff;
+            font: 16px/1.7 'Segoe UI', Arial, sans-serif;
+            min-height: 100vh;
+        }
+
+        .top {
+            height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px max(22px, calc((100% - 1120px) / 2));
+            border-bottom: 1px solid #ffffff15;
+            background: #080808d9;
+            position: sticky;
+            top: 0;
+            backdrop-filter: blur(14px);
+            z-index: 3;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 800;
+        }
+
+        .brand img {
+            width: 42px;
+            height: 42px;
+            object-fit: contain;
+        }
+
+        .brand small {
+            display: block;
+            color: #aaa;
+            font-size: 10px;
+            letter-spacing: .12em;
+        }
+
+        .back {
+            color: #ffb184;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .wrap {
+            width: min(1000px, calc(100% - 36px));
+            margin: 42px auto 70px;
+        }
+
+        .hero,
+        .content {
+            background: var(--panel);
+            border: 1px solid #ffffff14;
+            border-radius: 22px;
+            backdrop-filter: blur(14px);
+            box-shadow: 0 16px 45px #0007;
+        }
+
+        .hero {
+            padding: clamp(25px, 5vw, 54px);
+            text-align: center;
+        }
+
+        .kicker {
+            display: inline-flex;
+            gap: 8px;
+            align-items: center;
+            border: 1px solid #ff6b1a55;
+            background: #ff6b1a18;
+            color: #ff985e;
+            border-radius: 30px;
+            padding: 6px 14px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: .1em;
+        }
+		
+		.hero h1 span {
+			color: var(--orange);
+		}
+        .hero h1 {
+            font-size: clamp(30px, 5vw, 48px);
+            line-height: 1.15;
+            margin: 20px 0 12px;
+        }
+
+        .hero h1 i {
+            color: var(--orange);
+            font-size: .8em;
+        }
+
+        .hero .lead {
+            max-width: 720px;
+            margin: auto;
+            color: #c5c5c5;
+            font-size: 17px;
+        }
+
+        .cover {
+            margin: 28px auto 0;
+            max-width: 850px;
+        }
+
+        .cover img {
+            width: 100%;
+            max-height: 420px;
+            object-fit: cover;
+            border-radius: 15px;
+            border: 1px solid #ffffff20;
+        }
+
+        .content {
+            margin-top: 22px;
+            padding: clamp(23px, 4vw, 42px);
+        }
+
+        .content h2 {
+            font-size: 23px;
+            margin: 0 0 16px;
+            color: #fff;
+        }
+
+        .content p {
+            color: #c8c8c8;
+            margin: 0 0 16px;
+        }
+
+        .features,
+        .video {
+            margin-top: 30px;
+            padding-top: 25px;
+            border-top: 1px solid #ffffff16;
+        }
+
+        .features ul {
+            list-style: none;
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .features li {
+            background: #ffffff08;
+            border: 1px solid #ffffff12;
+            padding: 12px;
+            border-radius: 10px;
+            color: #ddd;
+        }
+
+        .features li i {
+            color: var(--green);
+            margin-right: 9px;
+        }
+
+        .video-frame {
+            position: relative;
+            aspect-ratio: 16 / 9;
+            background: #000;
+            border-radius: 14px;
+            overflow: hidden;
+        }
+
+        .video-frame iframe {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 12px 20px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 13px;
+            transition: .2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.1);
+        }
+
+        .btn-primary {
+            background: var(--orange);
+            color: #fff;
+        }
+
+        .btn-download {
+            background: #147b4a;
+            color: #fff;
+        }
+
+        .btn-secondary {
+            background: #252525;
+            color: #fff;
+            border: 1px solid #ffffff25;
+        }
+
+        .foot {
+            text-align: center;
+            color: #777;
+            font-size: 12px;
+            margin-top: 30px;
+        }
+
+        .foot span { color: var(--orange); }
+
+        @media (max-width: 600px) {
+            .top { padding: 10px 14px; }
+            .back { font-size: 11px; }
+            .wrap { margin-top: 22px; }
+            .features ul { grid-template-columns: 1fr; }
+            .actions .btn { width: 100%; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Barra superior -->
+    <header class="top">
+        <a class="brand" href="../index.html">
+            <img src="../img/logo.png" alt="DM Informática">
+            <span>DM Informática<small>TECNOLOGIA QUE SIMPLIFICA</small></span>
+        </a>
+        <a class="back" href="../programas.html"><i class="fa-solid fa-arrow-left"></i> Voltar aos programas</a>
+    </header>
+
+    <main class="wrap">
+
+        <!-- Hero -->
+        <section class="hero">
+            <span class="kicker"><i class="fa-solid fa-list"></i> Diagnóstico</span>
+            <h1>Process Explorer</h1>
+            <p class="lead">Examine processos, arquivos abertos, DLLs e consumo de recursos no Windows.</p>
+            <figure class="cover"><img src="https://learn.microsoft.com/en-us/sysinternals/downloads/images/procexp.png" alt="Process Explorer" loading="lazy"></figure>
+        </section>
+
+        <!-- Conteúdo -->
+        <section class="content">
+            <h2>Sobre o programa</h2>
+
+            <p>Process Explorer é um gerenciador avançado de processos da Microsoft Sysinternals. Fornece informações detalhadas sobre processos em execução, identificadores, DLLs carregadas e uso de recursos.</p>
+
+            <p><strong>Plataforma:</strong> Windows. <strong>Versão cadastrada:</strong> Process Explorer (versão atual).</p>
+
+            <p>Para obter suporte, documentação e informações adicionais, consulte o <a href="https://learn.microsoft.com/pt-br/sysinternals/downloads/process-explorer" target="_blank" rel="noopener noreferrer">site oficial do projeto</a>.</p>
+
+            <!-- Funcionalidades -->
+            <section class="features">
+                <h2>Principais funcionalidades</h2>
+                <ul>
+                    <li><i class="fa-solid fa-circle-check"></i> Visualiza árvore de processos e seus relacionamentos.</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Mostra DLLs e identificadores abertos por cada processo.</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Exibe uso de CPU, memória e outros recursos.</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Ajuda a identificar processos suspeitos ou travados.</li>
+                </ul>
+            </section>
+
+
+            <!-- Ações -->
+            <div class="actions">
+                <a class="btn btn-primary" href="https://learn.microsoft.com/pt-br/sysinternals/downloads/process-explorer" target="_blank" rel="noopener noreferrer">Site oficial <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                <a class="btn btn-download" href="https://download.sysinternals.com/files/ProcessExplorer.zip" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-download"></i> Baixar Process Explorer</a>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="foot">© 2027 DM Informática <span><i class="fa-solid fa-fade fa-code"></i> </span>Todos os direitos reservados</footer>
+
+    <script>
+        document.querySelectorAll('a[target="_blank"]').forEach(a => a.rel = 'noopener noreferrer');
+    </script>
+
+</body>
+
+</html>

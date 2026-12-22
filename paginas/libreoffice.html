@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="LibreOffice é uma suíte de escritório de código aberto criado por você e para você.">
+    <meta name="theme-color" content="#050505">
+    <title>LibreOffice | DM Informática</title>
+    <link rel="icon" href="../img/logo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --orange: #ff6b1a;
+            --green: #25d366;
+            --bg: #050505;
+            --panel: rgba(18, 18, 18, .88);
+            --muted: #a0a0a0;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: radial-gradient(ellipse at 50% 0, rgba(255, 107, 26, .12), transparent 42%), var(--bg);
+            color: #fff;
+            font: 16px/1.7 'Segoe UI', Arial, sans-serif;
+            min-height: 100vh;
+        }
+
+        .top {
+            height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px max(22px, calc((100% - 1120px) / 2));
+            border-bottom: 1px solid #ffffff15;
+            background: #080808d9;
+            position: sticky;
+            top: 0;
+            backdrop-filter: blur(14px);
+            z-index: 3;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 800;
+        }
+
+        .brand img {
+            width: 42px;
+            height: 42px;
+            object-fit: contain;
+        }
+
+        .brand small {
+            display: block;
+            color: #aaa;
+            font-size: 10px;
+            letter-spacing: .12em;
+        }
+
+        .back {
+            color: #ffb184;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .wrap {
+            width: min(1000px, calc(100% - 36px));
+            margin: 42px auto 70px;
+        }
+
+        .hero,
+        .content {
+            background: var(--panel);
+            border: 1px solid #ffffff14;
+            border-radius: 22px;
+            backdrop-filter: blur(14px);
+            box-shadow: 0 16px 45px #0007;
+        }
+
+        .hero {
+            padding: clamp(25px, 5vw, 54px);
+            text-align: center;
+        }
+
+        .kicker {
+            display: inline-flex;
+            gap: 8px;
+            align-items: center;
+            border: 1px solid #ff6b1a55;
+            background: #ff6b1a18;
+            color: #ff985e;
+            border-radius: 30px;
+            padding: 6px 14px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: .1em;
+        }
+		
+		.hero h1 span {
+			color: var(--orange);
+		}
+        .hero h1 {
+            font-size: clamp(30px, 5vw, 48px);
+            line-height: 1.15;
+            margin: 20px 0 12px;
+        }
+
+        .hero h1 i {
+            color: var(--orange);
+            font-size: .8em;
+        }
+
+        .hero .lead {
+            max-width: 720px;
+            margin: auto;
+            color: #c5c5c5;
+            font-size: 17px;
+        }
+
+        .cover {
+            margin: 28px auto 0;
+            max-width: 850px;
+        }
+
+        .cover img {
+            width: 100%;
+            max-height: 420px;
+            object-fit: cover;
+            border-radius: 15px;
+            border: 1px solid #ffffff20;
+        }
+
+        .content {
+            margin-top: 22px;
+            padding: clamp(23px, 4vw, 42px);
+        }
+
+        .content h2 {
+            font-size: 23px;
+            margin: 0 0 16px;
+            color: #fff;
+        }
+
+        .content p {
+            color: #c8c8c8;
+            margin: 0 0 16px;
+        }
+
+        .features,
+        .video {
+            margin-top: 30px;
+            padding-top: 25px;
+            border-top: 1px solid #ffffff16;
+        }
+
+        .features ul {
+            list-style: none;
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .features li {
+            background: #ffffff08;
+            border: 1px solid #ffffff12;
+            padding: 12px;
+            border-radius: 10px;
+            color: #ddd;
+        }
+
+        .features li i {
+            color: var(--green);
+            margin-right: 9px;
+        }
+
+        .video-frame {
+            position: relative;
+            aspect-ratio: 16 / 9;
+            background: #000;
+            border-radius: 14px;
+            overflow: hidden;
+        }
+
+        .video-frame iframe {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 12px 20px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 13px;
+            transition: .2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.1);
+        }
+
+        .btn-primary {
+            background: var(--orange);
+            color: #fff;
+        }
+
+        .btn-download {
+            background: #147b4a;
+            color: #fff;
+        }
+
+        .btn-secondary {
+            background: #252525;
+            color: #fff;
+            border: 1px solid #ffffff25;
+        }
+
+        .foot {
+            text-align: center;
+            color: #777;
+            font-size: 12px;
+            margin-top: 30px;
+        }
+
+        .foot span { color: var(--orange); }
+
+        @media (max-width: 600px) {
+            .top { padding: 10px 14px; }
+            .back { font-size: 11px; }
+            .wrap { margin-top: 22px; }
+            .features ul { grid-template-columns: 1fr; }
+            .actions .btn { width: 100%; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Barra superior -->
+    <header class="top">
+        <a class="brand" href="../index.html">
+            <img src="../img/logo.png" alt="DM Informática">
+            <span>DM Informática<small>TECNOLOGIA QUE SIMPLIFICA</small></span>
+        </a>
+        <a class="back" href="../programas.html"><i class="fa-solid fa-arrow-left"></i> Voltar aos programas</a>
+    </header>
+
+    <main class="wrap">
+
+        <!-- Hero -->
+        <section class="hero">
+            <span class="kicker"><i class="fa-solid fa-laptop-code"></i> Offices</span>
+            <h1>Libre<span>Office</span></h1>
+            <p class="lead">O LibreOffice é um pacote de programas para uso profissional ou pessoal. O serviço traz opções para criar e editar textos, tabelas, apresentações, desenhos, fórmulas matemáticas e até organizar um banco de dados.</p>
+            <figure class="cover">
+                <img src="https://www.edivaldobrito.com.br/wp-content/uploads/2013/05/libreoffice.png" alt="LibreOffice" loading="lazy">
+            </figure>
+        </section>
+
+        <!-- Conteúdo -->
+        <section class="content">
+            <h2>Sobre o programa</h2>
+
+            <p>O LibreOffice é uma suíte de aplicativos de escritório gratuita e de código aberto, sendo a principal alternativa livre ao Microsoft Office. Ele funciona offline no computador e está disponível para Windows, macOS e Linux.</p>
+
+            <p>Tecnologia LibreOffice é o resultado de dez anos de intensa atividade no código-fonte aberto do software, coordenada pelo Comitê de direção de engenharia e realizada por desenvolvedores, engenheiros de software, especialistas em segurança e especialistas em interface e experiência do usuário de diversas afiliações.</p>
+
+            <p>O objetivo deste processo evolutivo era criar uma plataforma de software única para produtividade individual em desktop, dispositivos móveis e nuvem: a única abordagem capaz de oferecer aos usuários os recursos de interoperabilidade que permitem o compartilhamento transparente de todo o conteúdo e a independência de fornecedores comerciais únicos e estratégias de aprisionamento de fornecedores.</p>
+
+            <p>As ferramentas lembram as funcionalidades do Microsoft Office, só que em uma versão gratuita, com interface unitária e simples. Quer saber como instalar e usar o LibreOffice no PC? Confira as dicas a seguir. O recurso é útil para quem não deseja pagar para ter uma suíte de aplicativos.</p>
+
+            <p>Instalar</p>
+
+            <p>Passo 1. Após baixar o arquivo de instalação do LibreOffice, clique no botão de “Próximo” e depois marque a opção de instalação “Típica” do pacote de programas. Conclua novamente em “Próximo”;</p>
+
+            <p>Passo 2. Depois selecione a caixa de texto ao lado de “Criar um atalho de inicialização” e confirme em “Instalar”. Agora basta aguardar o processo de instalação ser concluído.</p>
+
+            <p>Como usar: conhecendo o LibreOffice</p>
+
+            <p>Ao abrir o LibreOffice, as funções ficarão listadas na mesma interface, em um menu na lateral esquerda. No topo, é possível abrir arquivos, ver documentos recentes ou conferir modelos para projetos. Logo abaixo estão os programas, para as funções de texto, planilha, apresentação, desenho, fórmula e banco de dados.</p>
+
+            <p>Documento do Writer</p>
+
+            <p>Para começar, o editor de textos oferece ferramentas completas para criar e alterar. Na parte de cima, os usuários encontram todos os itens. As ferramentas ficam na primeira linha e as edições do texto na segunda listagem. Basta escrever o texto e formatar como preferir. Para salvar, é possível escolher formatos do Microsoft Office, como TXT, o tradicional do Libre office, ODF, e outros.</p>
+
+            <p>Planilha</p>
+
+            <p>Com visual que lembra o Excel, o recurso de Planilhas do Libre Office contém os ícones de ferramentas na barra do topo. É possível formatar, salvar, localizar termos, escolher fonte e tamanho. Na hora de salvar, há vários formatos disponíveis, inclusive do pacote Microsoft Office.</p>
+
+            <p>Apresentações</p>
+
+            <p>O recurso de “Apresentação” é o correspondente simples do PowerPoint. Na interface, o usuário pode exibir apresentações em slides. As ferramentas de localização, impressão e salvar o documento ficam no menu de cima. Na base, estão os itens para edições, como adicionar formatos, cores e gráficos. Já na lateral direita estão modelos de apresentações, enquanto, na esquerda, ficam listados os slides já montados.</p>
+
+            <p>Desenhos</p>
+
+            <p>Para montar desenhos geométricos ou demais ilustrações, a ferramenta do LibreOffice oferece propriedades para edições completas. No topo estão ferramentas para salvar, imprimir, cortar, adicionar imagens ou textos. Na lateral esquerda são oferecidos formatos, cores e modelos para a criação dos desenhos. Na direita, são listadas propriedades das edições, para adicionar transparências, caracteres, estilos ou ajustar tamanhos.</p>
+
+            <p>Fórmula do Math</p>
+
+            <p>Está precisando de uma ferramenta prática para gerar fórmulas? Uma boa solução está no LibreOffice. É possível personalizar o estilo entre funções, operadores binários e adicionar elementos como parênteses. O resultado é exibido na direita da tela. Na barra de ferramentas do topo o usuário pode salvar, exportar como PDF, cortar, colar, dar zoom e até acessar um catálogo de símbolos.</p>
+
+            <p>Banco de dados</p>
+
+            <p>O assistente do Libre Office permite criar um novo banco de dados para se conectar às informações de um servidor. É possível abrir um arquivo já existente ou criar um novo banco. O resultado é salvo no formato ODF e permite adicionar tabelas, consultar, formulários e relatórios, para manter tudo organizado.</p>
+
+            <!-- Funcionalidades -->
+            <section class="features">
+                <h2>Principais funcionalidades</h2>
+                <ul>
+                    <li><i class="fa-solid fa-circle-check"></i>• Writer: editor de textos (equivalente ao Word).</li>
+                    <li><i class="fa-solid fa-circle-check"></i>• Calc: planilhas eletrônicas e cálculos (equivalente ao Excel).</li>
+                    <li><i class="fa-solid fa-circle-check"></i>• Impress: apresentações de slides (equivalente ao PowerPoint).</li>
+                    <li><i class="fa-solid fa-circle-check"></i>• Draw: desenhos vetoriais, fluxogramas e diagramas.</li>
+                    <li><i class="fa-solid fa-circle-check"></i>• Base: gerenciamento de bancos de dados.</li>
+                    <li><i class="fa-solid fa-circle-check"></i>• Math:</li>
+                </ul>
+            </section>
+
+            <!-- Vídeo demonstrativo -->
+            <section class="video">
+                <h2>Vídeo demonstrativo</h2>
+                <div class="video-frame">
+                    <iframe src="https://www.youtube-nocookie.com/embed/ENE4EXFTPzc" title="Vídeo demonstrativo de LibreOffice" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </div>
+            </section>
+
+            <!-- Ações -->
+            <div class="actions">
+                <a class="btn btn-primary" href="https://pt-br.libreoffice.org/" target="_blank" rel="noopener noreferrer">Site Oficial <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                <a class="btn btn-download" href="https://download.documentfoundation.org/libreoffice/stable/26.8.3/win/x86_64/LibreOffice_26.8.3_Win_x86-64.msi" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-download"></i> Baixar programa</a>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="foot">© 2027 DM Informática <span><i class="fa-solid fa-fade fa-code"></i> </span>Todos os direitos reservados</footer>
+
+    <script>
+        document.querySelectorAll('a[target="_blank"]').forEach(a => a.rel = 'noopener noreferrer');
+    </script>
+
+</body>
+
+</html>
