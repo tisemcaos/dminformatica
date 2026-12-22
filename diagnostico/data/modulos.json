@@ -1,0 +1,215 @@
+[
+  {
+    "id": "bipes",
+    "title": "Bipes da BIOS / POST",
+    "icon": "fa-volume-high",
+    "description": "Códigos sonoros, sequências curtas e longas, padrões por BIOS e fabricante.",
+    "scope": "AMI, Award, Phoenix e implementações OEM; sempre validar o modelo exato.",
+    "keywords": [
+      "bipe",
+      "bipes",
+      "beep",
+      "apita",
+      "POST"
+    ],
+    "page": "bipes.html"
+  },
+  {
+    "id": "placas-bios",
+    "title": "Placas-mãe, BIOS e POST",
+    "icon": "fa-microchip",
+    "description": "Sem POST, LEDs de diagnóstico, códigos Q-Code, BIOS, CMOS e compatibilidade.",
+    "scope": "ASUS, Gigabyte, MSI, ASRock e plataformas OEM.",
+    "keywords": [
+      "placa mae",
+      "placa-mãe",
+      "bios",
+      "uefi",
+      "post",
+      "q-led",
+      "debug led"
+    ],
+    "page": "modulo.html"
+  },
+  {
+    "id": "processadores",
+    "title": "Processadores Intel e AMD",
+    "icon": "fa-microchip",
+    "description": "Temperatura, throttling, compatibilidade, falhas de inicialização e estabilidade.",
+    "scope": "Intel Core/Xeon e AMD Ryzen/EPYC; confirmar SKU, socket e suporte de BIOS.",
+    "keywords": [
+      "cpu",
+      "processador",
+      "intel",
+      "amd",
+      "ryzen",
+      "core"
+    ],
+    "page": "modulo.html"
+  },
+  {
+    "id": "memoria-ram",
+    "title": "Memória RAM DDR3 / DDR4 / DDR5",
+    "icon": "fa-memory",
+    "description": "Falhas de memória, incompatibilidade, slots, XMP/EXPO e testes de estabilidade.",
+    "scope": "DIMM e SO-DIMM, single/dual channel, QVL e diagnóstico por módulo/slot.",
+    "keywords": [
+      "ram",
+      "memoria",
+      "memória",
+      "ddr3",
+      "ddr4",
+      "ddr5",
+      "memtest"
+    ],
+    "page": "modulo.html"
+  },
+  {
+    "id": "armazenamento",
+    "title": "HD, SSD SATA e NVMe",
+    "icon": "fa-hard-drive",
+    "description": "Disco não detectado, SMART, lentidão, erros de leitura e falhas de inicialização.",
+    "scope": "HDD SATA, SSD SATA, M.2 SATA e NVMe; preservar dados antes de testes destrutivos.",
+    "keywords": [
+      "hd",
+      "hdd",
+      "ssd",
+      "nvme",
+      "m2",
+      "smart",
+      "disco"
+    ],
+    "page": "modulo.html"
+  },
+  {
+    "id": "video",
+    "title": "Vídeo, GPU e monitores",
+    "icon": "fa-display",
+    "description": "Sem imagem, artefatos, tela piscando, driver gráfico e falhas de saída.",
+    "scope": "GPU integrada/dedicada, HDMI, DisplayPort, cabos, monitores e drivers.",
+    "keywords": [
+      "video",
+      "vídeo",
+      "monitor",
+      "gpu",
+      "placa de video",
+      "placa de vídeo",
+      "tela"
+    ],
+    "page": "modulo.html"
+  },
+  {
+    "id": "energia",
+    "title": "Fontes, energia e alimentação",
+    "icon": "fa-plug",
+    "description": "Computador não liga, reinicia, desarma ou apresenta instabilidade elétrica.",
+    "scope": "Fonte ATX, adaptadores, conectores, bateria CMOS e alimentação de notebooks.",
+    "keywords": [
+      "fonte",
+      "energia",
+      "atx",
+      "não liga",
+      "nao liga",
+      "desliga",
+      "reinicia"
+    ],
+    "page": "modulo.html"
+  },
+  {
+    "id": "impressoras",
+    "title": "Impressoras HP, Epson, Brother e Canon",
+    "icon": "fa-print",
+    "description": "Atolamento, falha de impressão, qualidade, comunicação e códigos de erro.",
+    "scope": "Jato de tinta, tanque, laser, USB, Wi-Fi e impressão em rede.",
+    "keywords": [
+      "impressora",
+      "hp",
+      "epson",
+      "brother",
+      "canon",
+      "toner",
+      "cartucho"
+    ],
+    "page": "modulo.html"
+  },
+  {
+    "id": "windows",
+    "title": "Windows, drivers e software",
+    "icon": "fa-window-restore",
+    "description": "Inicialização, tela azul, DLL, serviços, instalação, ativação e desempenho.",
+    "scope": "Windows 10/11, WinRE, DISM, SFC, Gerenciador de Dispositivos e logs.",
+    "keywords": [
+      "windows",
+      "dll",
+      "driver",
+      "serviço",
+      "servico",
+      "tela azul",
+      "ativação",
+      "ativacao"
+    ],
+    "page": "modulo.html"
+  },
+  {
+    "id": "redes",
+    "title": "Redes, Wi-Fi e compartilhamento",
+    "icon": "fa-network-wired",
+    "description": "Sem internet, DNS, DHCP, Wi-Fi, cabeamento, switch e compartilhamento SMB.",
+    "scope": "TCP/IP, roteadores, switches, DNS, DHCP, firewall e SMB.",
+    "keywords": [
+      "rede",
+      "internet",
+      "wifi",
+      "wi-fi",
+      "dns",
+      "dhcp",
+      "switch",
+      "roteador",
+      "compartilhamento"
+    ],
+    "page": "modulo.html"
+  },
+  {
+    "id": "notebooks",
+    "title": "Notebooks e mobilidade",
+    "icon": "fa-laptop",
+    "description": "Bateria, carregamento, tela, teclado, touchpad, temperatura e dobradiças.",
+    "scope": "Notebooks de fabricantes diversos; procedimentos variam por modelo e projeto.",
+    "keywords": [
+      "notebook",
+      "bateria",
+      "carregador",
+      "tela",
+      "teclado",
+      "touchpad"
+    ],
+    "page": "modulo.html"
+  },
+  {
+    "id": "manutencao",
+    "title": "Manutenção preventiva e ferramentas",
+    "icon": "fa-screwdriver-wrench",
+    "description": "Inspeção, limpeza, testes de bancada, documentação e prevenção de recorrência.",
+    "scope": "Boas práticas de bancada, ESD, backup, diagnóstico e registro técnico.",
+    "keywords": [
+      "manutenção",
+      "manutencao",
+      "limpeza",
+      "ferramentas",
+      "preventiva",
+      "esd"
+    ],
+    "page": "modulo.html"
+  },
+  {
+    "id": "teste",
+    "title": "teste",
+    "icon": "fa-memory",
+    "description": "teste",
+    "scope": "teste",
+    "keywords": [
+      "teste"
+    ],
+    "page": "teste"
+  }
+]

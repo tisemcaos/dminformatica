@@ -1,0 +1,218 @@
+[
+  {
+    "id": "tool-01",
+    "name": "CPU-Z",
+    "description": "Identificação de CPU, placa-mãe, memória e SPD.",
+    "platform": "Windows",
+    "url": "https://www.cpuid.com/softwares/cpu-z.html",
+    "category": "Inventário e validação de hardware",
+    "caution": "Não é teste de estabilidade nem confirma defeito físico."
+  },
+  {
+    "id": "tool-02",
+    "name": "HWiNFO",
+    "description": "Monitoramento de sensores, temperaturas, tensões reportadas e identificação de hardware.",
+    "platform": "Windows",
+    "url": "https://www.hwinfo.com/download/",
+    "category": "Diagnóstico e monitoramento",
+    "caution": "Leituras de tensão por software são indicativas; confirme medições críticas com instrumentos adequados."
+  },
+  {
+    "id": "tool-03",
+    "name": "MemTest86",
+    "description": "Teste de memória RAM inicializável fora do Windows.",
+    "platform": "Inicializável / USB",
+    "url": "https://www.memtest86.com/",
+    "category": "Erros de memória",
+    "caution": "Faça backup e deixe o teste concluir múltiplas passagens; um erro já exige investigação."
+  },
+  {
+    "id": "tool-04",
+    "name": "Diagnóstico de Memória do Windows",
+    "description": "Teste integrado de memória (mdsched.exe).",
+    "platform": "Windows",
+    "url": "https://support.microsoft.com/windows",
+    "category": "Triagem de RAM",
+    "caution": "Teste inicial; para análise aprofundada prefira teste prolongado."
+  },
+  {
+    "id": "tool-05",
+    "name": "CrystalDiskInfo",
+    "description": "Consulta SMART e estado reportado de HDs e SSDs.",
+    "platform": "Windows",
+    "url": "https://crystalmark.info/en/software/crystaldiskinfo/",
+    "category": "Saúde de armazenamento",
+    "caution": "SMART “bom” não garante que o disco esteja saudável. Faça backup antes de testes."
+  },
+  {
+    "id": "tool-06",
+    "name": "CrystalDiskMark",
+    "description": "Medição de desempenho sequencial e aleatório de unidades.",
+    "platform": "Windows",
+    "url": "https://crystalmark.info/en/software/crystaldiskmark/",
+    "category": "Desempenho de HD/SSD",
+    "caution": "Evite benchmarks repetidos em unidades com suspeita de falha ou dados importantes sem backup."
+  },
+  {
+    "id": "tool-07",
+    "name": "SeaTools",
+    "description": "Diagnóstico de unidades Seagate e outras unidades compatíveis.",
+    "platform": "Windows / boot",
+    "url": "https://www.seagate.com/support/downloads/seatools/",
+    "category": "Teste de armazenamento",
+    "caution": "Use testes não destrutivos primeiro; interrompa se houver ruídos anormais ou desconexões."
+  },
+  {
+    "id": "tool-08",
+    "name": "Windows Memory Diagnostic",
+    "description": "Inicializa ferramenta nativa para detectar problemas de memória.",
+    "platform": "Windows",
+    "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/mdsched",
+    "category": "RAM",
+    "caution": "Registre o resultado e teste módulos/slots individualmente se houver erros."
+  },
+  {
+    "id": "tool-09",
+    "name": "Verificador de arquivos do sistema (SFC)",
+    "description": "Verifica e repara arquivos protegidos do Windows.",
+    "platform": "Windows / Terminal admin",
+    "url": "https://support.microsoft.com/pt-br/windows/usar-o-verificador-de-arquivos-do-sistema-para-reparar-arquivos-de-sistema-ausentes-ou-corrompidos- danificados",
+    "category": "Integridade do Windows",
+    "caution": "Execute como administrador; DISM pode ser necessário antes do SFC."
+  },
+  {
+    "id": "tool-10",
+    "name": "DISM",
+    "description": "Repara a imagem de componentes do Windows.",
+    "platform": "Windows / Terminal admin",
+    "url": "https://learn.microsoft.com/pt-br/windows-hardware/manufacture/desktop/repair-a-windows-image",
+    "category": "Reparo do Windows",
+    "caution": "Use fonte compatível com a versão/edição instalada."
+  },
+  {
+    "id": "tool-11",
+    "name": "Visualizador de Eventos",
+    "description": "Consulta logs de Sistema, Aplicativo e falhas de hardware/driver.",
+    "platform": "Windows",
+    "url": "https://learn.microsoft.com/windows/security/threat-protection/auditing/event-viewer",
+    "category": "Análise de eventos",
+    "caution": "Correlacione horário, origem e ID; um evento isolado não prova causa."
+  },
+  {
+    "id": "tool-12",
+    "name": "Monitor de Confiabilidade",
+    "description": "Linha do tempo de falhas de aplicativos, Windows e hardware reportadas.",
+    "platform": "Windows",
+    "url": "https://support.microsoft.com/windows",
+    "category": "Falhas recorrentes",
+    "caution": "Use para correlacionar início dos problemas com atualizações/instalações."
+  },
+  {
+    "id": "tool-13",
+    "name": "Gerenciador de Dispositivos",
+    "description": "Verifica estado, driver e códigos de erro dos dispositivos.",
+    "platform": "Windows",
+    "url": "https://support.microsoft.com/windows",
+    "category": "Drivers e dispositivos",
+    "caution": "Baixe drivers preferencialmente do fabricante do equipamento ou componente."
+  },
+  {
+    "id": "tool-14",
+    "name": "DDU (Display Driver Uninstaller)",
+    "description": "Remove componentes de drivers gráficos para reinstalação limpa.",
+    "platform": "Windows / modo de segurança",
+    "url": "https://www.wagnardsoft.com/",
+    "category": "Problemas de driver GPU",
+    "caution": "Crie ponto de restauração; obtenha previamente o driver correto. É ferramenta de terceiros."
+  },
+  {
+    "id": "tool-15",
+    "name": "FurMark",
+    "description": "Carga gráfica para observar estabilidade e temperatura da GPU.",
+    "platform": "Windows",
+    "url": "https://geeks3d.com/furmark/",
+    "category": "GPU e refrigeração",
+    "caution": "Teste de estresse eleva consumo e temperatura. Monitore continuamente e pare diante de artefatos, cheiro, ruído ou temperatura excessiva."
+  },
+  {
+    "id": "tool-16",
+    "name": "OCCT",
+    "description": "Testes controlados de CPU, GPU, memória e fonte sob carga.",
+    "platform": "Windows",
+    "url": "https://www.ocbase.com/",
+    "category": "Estabilidade sob carga",
+    "caution": "Use períodos curtos inicialmente; não teste fonte defeituosa sob carga prolongada."
+  },
+  {
+    "id": "tool-17",
+    "name": "MemTest86+",
+    "description": "Teste de memória inicializável, independente do Windows.",
+    "platform": "Inicializável / USB",
+    "url": "https://www.memtest.org/",
+    "category": "RAM",
+    "caution": "Confirme compatibilidade UEFI/Legacy e teste os módulos separadamente."
+  },
+  {
+    "id": "tool-18",
+    "name": "Wireshark",
+    "description": "Captura e análise de tráfego de rede.",
+    "platform": "Windows / Linux / macOS",
+    "url": "https://www.wireshark.org/",
+    "category": "Rede e protocolos",
+    "caution": "Capturas podem conter dados sensíveis; proteja e limite a coleta."
+  },
+  {
+    "id": "tool-19",
+    "name": "iperf3",
+    "description": "Mede throughput entre dois pontos da rede.",
+    "platform": "Windows / Linux / macOS",
+    "url": "https://iperf.fr/",
+    "category": "Desempenho de rede",
+    "caution": "Teste em rede autorizada e compare conexão cabeada e Wi-Fi."
+  },
+  {
+    "id": "tool-20",
+    "name": "Ping / tracert / pathping",
+    "description": "Testes nativos de conectividade, rota e perda de pacotes.",
+    "platform": "Windows / CMD",
+    "url": "https://learn.microsoft.com/windows-server/administration/windows-commands/ping",
+    "category": "Rede",
+    "caution": "ICMP pode ser bloqueado; ausência de resposta não significa necessariamente indisponibilidade."
+  },
+  {
+    "id": "tool-21",
+    "name": "HP Print and Scan Doctor",
+    "description": "Diagnóstico de impressão e digitalização HP em modelos compatíveis.",
+    "platform": "Windows",
+    "url": "https://support.hp.com/us-en/help/printscandoctor",
+    "category": "Impressoras HP",
+    "caution": "Use a versão oferecida pelo suporte oficial da HP."
+  },
+  {
+    "id": "tool-22",
+    "name": "Epson Software / suporte",
+    "description": "Drivers, manuais e utilitários por modelo Epson.",
+    "platform": "Windows / macOS",
+    "url": "https://epson.com/Support/Printers/sh/s1",
+    "category": "Impressoras Epson",
+    "caution": "Selecione modelo e sistema operacional exatos."
+  },
+  {
+    "id": "tool-23",
+    "name": "Brother Utilities / suporte",
+    "description": "Drivers, firmware e utilitários por modelo Brother.",
+    "platform": "Windows / macOS",
+    "url": "https://support.brother.com/",
+    "category": "Impressoras Brother",
+    "caution": "Confirme modelo completo e região."
+  },
+  {
+    "id": "tool-24",
+    "name": "Canon IJ / suporte",
+    "description": "Manuais, drivers e utilitários para impressoras Canon.",
+    "platform": "Windows / macOS",
+    "url": "https://ij.manual.canon/",
+    "category": "Impressoras Canon",
+    "caution": "Siga o procedimento específico do modelo."
+  }
+]
