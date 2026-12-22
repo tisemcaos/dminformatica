@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+	<link rel="icon" type="image/png" href="/favicon.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Artigos & Inovações</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/menu.css">
+    <link rel="stylesheet" href="css/artigos.css">
+</head>
+<body>
+    <canvas id="particlesCanvas"></canvas>
+
+    <nav class="floating-dock" aria-label="Navegação principal">
+        <a href="index.html" class="dock-item">
+            <i class="fa-solid fa-house"></i>
+            <span class="dock-text">Home</span>
+        </a>
+        <a href="programas.html" class="dock-item">
+            <i class="fa-solid fa-server"></i>
+            <span class="dock-text">Programas</span>
+        </a>
+        <a href="downloads.html" class="dock-item">
+            <i class="fa-solid fa-box-archive"></i>
+            <span class="dock-text">Baixar</span>
+        </a>
+        <a href="videos.html" class="dock-item">
+            <i class="fa-solid fa-play"></i>
+            <span class="dock-text">Vídeos</span>
+        </a>
+        <a href="servicos.html" class="dock-item">
+            <i class="fa-solid fa-screwdriver-wrench"></i>
+            <span class="dock-text">Serviços</span>
+        </a>
+        <a href="contato.html" class="dock-item">
+            <i class="fa-solid fa-headset"></i>
+            <span class="dock-text">Suporte</span>
+        </a>
+    </nav>
+
+    <div class="brand-corner">
+        <img src="img/logo.png" class="logo" alt="DM Informática">
+    </div>
+
+    <main class="page">
+        <section class="artigo-hero-glass">
+            <div class="badge-tech">
+                <i class="fa-solid fa-newspaper"></i> Notícias & Tecnologia
+            </div>
+            <h1>Artigos & <span>Inovações</span></h1>
+            <p>Leia artigos, novidades e dicas sobre tecnologia, hardware, sistemas e inovação.</p>
+        </section>
+
+        <div class="filter-wrapper">
+            <div class="input-search-box">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input id="buscaArtigo" class="busca" type="text" autocomplete="off"
+                       placeholder="Pesquisar artigos, categorias, assuntos...">
+            </div>
+            <select id="categoriaArtigo" class="select-dark">
+                <option value="">Todas as categorias</option>
+            </select>
+        </div>
+
+        <div id="contadorArtigos" class="contador">
+            <i class="fa-solid fa-spinner fa-spin"></i> Carregando artigos...
+        </div>
+
+        <section class="artigo-grid" id="articleGrid"></section>
+    </main>
+
+    <a href="https://wa.me/5531999291567?text=Ol%C3%A1%2C%20gostaria%20de%20solicitar%20uma%20avalia%C3%A7%C3%A3o%20em%20um%20computador"
+       class="whatsapp-fab" target="_blank" rel="noopener noreferrer"
+       title="Solicitar Suporte via WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+	
+	 <div class="footer">
+            <p style="margin-top: 0.5rem; color: #888;">
+			© 2027 DM Informática <span><i class="fa-solid fa-fade fa-code"></i> </span>Todos os direitos reservados
+			</p>
+     </div>
+	 
+
+    <script src="js/script.js"></script>
+    <script src="js/menu.js"></script>
+    <script src="js/artigos.js"></script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+	<link rel="icon" type="image/png" href="/favicon.png">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#101116">
+    <title>Central de Downloads</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/menu.css">
+    <link rel="stylesheet" href="css/catalog-pages.css">
+    <style>
+        .catalog-card-image {
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .catalog-card-image img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            max-height: 190px;
+            object-fit: contain;
+        }
+    </style>
+</head>
+
+<body>
+
+    <canvas id="particlesCanvas"></canvas>
+
+    <!-- Logo no canto -->
+    <div class="brand-corner">
+        <a href="admin.html"
+			target="_blank" 
+			rel="noopener noreferrer">
+            <img src="img/logo.png" class="logo" alt="DM Informática">
+        </a>
+    </div>
+
+    <!-- Navegação principal -->
+    <nav class="floating-dock">
+        <a href="index.html" class="dock-item">
+            <i class="fa-solid fa-house"></i>
+            <span class="dock-text">Home</span>
+        </a>
+        <a href="programas.html" class="dock-item">
+            <i class="fa-solid fa-server"></i>
+            <span class="dock-text">Programas</span>
+        </a>
+        <a href="downloads.html" class="dock-item">
+            <i class="fa-solid fa-fade fa-download"></i>
+            <span class="dock-text">Baixar</span>
+        </a>
+        <a href="videos.html" class="dock-item">
+            <i class="fa-solid fa-video"></i>
+            <span class="dock-text">Vídeos</span>
+        </a>
+        <a href="servicos.html" class="dock-item">
+            <i class="fa-solid fa-screwdriver-wrench"></i>
+            <span class="dock-text">Serviços</span>
+        </a>
+        <a href="contato.html" class="dock-item">
+            <i class="fa-solid fa-headset"></i>
+            <span class="dock-text">Suporte</span>
+        </a>
+    </nav>
+
+    <main class="catalog-page">
+
+        <!-- Hero do catálogo -->
+        <section class="catalog-hero">
+            <span class="badge-tech"><i class="fa-solid fa-download"></i> Programas e Ferramentas de Informática</span>
+            <h1>Central de <span>Downloads</span></h1>
+            <p>Drivers, utilitários, documentos e arquivos disponíveis para download.</p>
+        </section>
+
+        <!-- Filtros -->
+        <div class="catalog-filters">
+            <label class="catalog-search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input id="catalogSearch" type="search" placeholder="Pesquisar arquivos, drivers, utilitários...">
+            </label>
+
+            <div class="catalog-filter-wrapper">
+                <select id="catalogCategories" class="select-dark" aria-label="Filtrar downloads por categoria">
+                    <option value="">Todas as categorias</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="catalog-count" id="catalogCount">Carregando conteúdo...</div>
+
+        <!-- Grade do catálogo (preenchida via JS) -->
+        <section id="catalogGrid" class="catalog-grid" aria-live="polite">
+            <div class="catalog-empty">Carregando...</div>
+        </section>
+
+        <!-- Ajuda -->
+        <section class="catalog-help">
+            <i class="fa-solid fa-circle-info"></i>
+            <div>
+                <b>Precisa de ajuda?</b>
+                <p>Se um link não funcionar ou precisar de orientação, fale com o suporte.</p>
+            </div>
+            <a href="contato.html">Falar com suporte <i class="fa-solid fa-arrow-right"></i></a>
+        </section>
+
+    </main>
+
+    <!-- Botão flutuante do WhatsApp -->
+    <a href="https://wa.me/5531999291567?text=Ol%C3%A1%2C%20preciso%20de%20suporte%20t%C3%A9cnico." class="whatsapp-fab" target="_blank" rel="noopener noreferrer" title="Suporte via WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Rodapé -->
+    <div class="footer">
+        <p style="margin-top: 0.5rem; color: #888;">
+            © 2027 DM Informática <span><i class="fa-solid fa-fade fa-code"></i> </span>Todos os direitos reservados
+        </p>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script src="js/menu.js"></script>
+    <script>
+        window.DM_CATALOG_TYPE = 'downloads';
+    </script>
+    <script src="js/catalog-pages.js"></script>
+
+</body>
+
+</html>

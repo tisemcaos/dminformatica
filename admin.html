@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#101116">
+    <title>Gerenciador de Conteúdo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Proteção de acesso exclusiva do admin.html -->
+    <section id="adminPinGate" class="pin-gate" aria-labelledby="pinTitle">
+        <form id="adminPinForm" class="pin-card" autocomplete="off">
+            <img src="img/logo.png" alt="DM Informática" class="pin-logo">
+            <span class="pin-eyebrow">ÁREA ADMINISTRATIVA</span>
+            <div class="pin-lock"><i class="fa-solid fa-lock" aria-hidden="true"></i></div>
+            <h1 id="pinTitle">Acesso restrito</h1>
+            <p>Digite seu PIN para acessar o painel de gerenciamento.</p>
+            <label class="sr-only" for="adminPinInput">PIN de acesso</label>
+            <input id="adminPinInput" class="pin-input" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" minlength="8" placeholder="••••••••" autocomplete="off" required>
+            <button class="pin-submit" type="submit"><i class="fa-solid fa-unlock-keyhole"></i> Acessar painel</button>
+            <p id="adminPinError" class="pin-error" role="alert" aria-live="polite"></p>
+            <small class="pin-footnote">© 2027 DM Informática <span><i class="fa-solid fa-fade fa-code"></i> </span> Acesso administrativo</small>
+        </form>
+    </section>
+
+    <div id="adminProtectedContent" hidden>
+
+        <!-- Canvas de Partículas em Segundo Plano -->
+        <canvas id="particlesCanvas"></canvas>
+
+        <!-- Navegação principal -->
+        <nav class="floating-dock" aria-label="Navegação principal">
+            <a href="index.html" class="dock-item" target="_blank" rel="noopener noreferrer">
+                <i class="fa-solid fa-house"></i>
+                <span class="dock-text">Home</span>
+            </a>
+            <a href="programas.html" class="dock-item" target="_blank" rel="noopener noreferrer">
+                <i class="fa-solid fa-server"></i>
+                <span class="dock-text">Programas</span>
+            </a>
+            <a href="downloads.html" class="dock-item" target="_blank" rel="noopener noreferrer">
+                <i class="fa-solid fa-download"></i>
+                <span class="dock-text">Baixar</span>
+            </a>
+            <a href="videos.html" class="dock-item" target="_blank" rel="noopener noreferrer">
+                <i class="fa-solid fa-video"></i>
+                <span class="dock-text">Vídeos</span>
+            </a>
+            <a href="servicos.html" class="dock-item" target="_blank" rel="noopener noreferrer">
+                <i class="fa-solid fa-screwdriver-wrench"></i>
+                <span class="dock-text">Serviços</span>
+            </a>
+            <a href="contato.html" class="dock-item" target="_blank" rel="noopener noreferrer">
+                <i class="fa-solid fa-headset"></i>
+                <span class="dock-text">Suporte</span>
+            </a>
+        </nav>
+
+        <!-- Barra superior -->
+        <header class="topbar">
+            <a class="brand" href="index.html">
+                <img src="img/logo.png" alt="DM Informática">
+                <span>Gerenciador de conteúdo<small>DM Informática · Painel local</small></span>
+            </a>
+
+            <a class="back" href="diagnostico/index.html" target="_blank" rel="noopener noreferrer">
+                <i class="fa-solid fa-heartbeat "></i> Diagnóstico
+            </a>
+            <a class="back" href="gerador.html">
+                <i class="fa-solid fa-code-commit"></i> Gerador de Páginas
+            </a>
+            <a class="back" href="https://drive.google.com/drive/folders/1H8DMAAkwGREZYUqU_shWuFxHA9erkENh?usp=sharing" target="_blank" rel="noopener noreferrer">
+                <i class="fa-brands fa-google-drive"></i> Goole Drive
+            </a>
+            <a class="back" href="https://github.com/tisemcaos/dminformatica/tree/main/config" target="_blank" rel="noopener noreferrer">
+                <i class="fa-brands fa-github"></i> GitHub
+            </a>
+            <a class="back" href="orcamento.html" target="_blank" rel="noopener noreferrer">
+                <i class="fa-solid fa-dollar-sign"></i> Orçamento
+            </a>
+        </header>
+
+        <main class="wrap">
+
+            <!-- Introdução -->
+            <section class="intro">
+				<span class="contact-eyebrow"><i class="fa-solid fa-satellite-dish"></i> PAINEL DE EDIÇÃO</span>
+                <h1>Atualize o site <em>sem mexer no código.</em></h1>
+                <p>Cadastre vídeos, artigos, programas e downloads por formulários. Ao terminar, baixe os arquivos JSON e substitua os correspondentes no GitHub.</p>
+            </section>
+
+            <!-- Aviso -->
+            <div class="notice">
+                <i class="fa-solid fa-circle-info"></i>
+                <div>
+                    <b>Importante: site estático</b>
+                    <p>O GitHub Pages não permite gravar alterações diretamente pelo navegador. Este painel prepara os arquivos para você baixar e enviar ao repositório. As alterações só ficam públicas após o commit no GitHub.</p>
+                </div>
+            </div>
+
+            <!-- Barra de ferramentas -->
+            <div class="toolbar">
+                <button id="importBtn" class="btn secondary"><i class="fa-solid fa-file-import"></i> Importar JSON</button>
+                <input id="importFile" type="file" accept="application/json,.json" hidden>
+                <button id="resetBtn" class="btn secondary"><i class="fa-solid fa-rotate-left"></i> Descartar alterações locais</button>
+                <span id="saveStatus" aria-live="polite">Alterações mantidas neste navegador enquanto a página estiver aberta.</span>
+            </div>
+
+            <!-- Layout principal -->
+            <div class="layout">
+
+                <!-- Barra lateral de tipos de conteúdo -->
+                <aside class="sidebar" aria-label="Tipos de conteúdo">
+                    <button class="tab active" data-type="videos"><i class="fa-solid fa-play"></i> Vídeos <span id="count-videos">0</span></button>
+                    <button class="tab" data-type="articles"><i class="fa-solid fa-newspaper"></i> Artigos <span id="count-articles">0</span></button>
+                    <button class="tab" data-type="programs"><i class="fa-solid fa-laptop-code"></i> Programas <span id="count-programs">0</span></button>
+                    <button class="tab" data-type="downloads"><i class="fa-solid fa-download"></i> Downloads <span id="count-downloads">0</span></button>
+                    <button class="tab" data-type="services"><i class="fa-solid fa-screwdriver-wrench"></i> Serviços <span id="count-services">0</span></button>
+                </aside>
+
+                <!-- Editor -->
+                <section class="editor">
+                    <div class="editor-head">
+                        <div>
+                            <span class="eyebrow" id="sectionEyebrow">BIBLIOTECA DE VÍDEOS</span>
+                            <h2 id="sectionTitle">Vídeos</h2>
+                            <p id="sectionDescription">Cadastre links do YouTube, Vimeo ou arquivos MP4.</p>
+                        </div>
+                        <div class="editor-head-actions">
+                            <button id="exportBtnTop" type="button" class="btn primary" onclick="document.getElementById('exportBtn').click()"><i class="fa-solid fa-file-arrow-down"></i> Baixar JSON</button>
+                            <button id="addBtn" class="btn primary"><i class="fa-solid fa-plus"></i> Adicionar</button>
+                        </div>
+                    </div>
+
+                    <div class="searchline">
+                        <label class="search">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input id="itemSearch" placeholder="Filtrar itens cadastrados...">
+                        </label>
+                        <span id="itemCount"></span>
+                    </div>
+
+                    <div id="items" class="items"></div>
+
+                    <div class="exports">
+                        <div>
+                            <b>Publicar alterações</b>
+                            <p>Baixe o arquivo do tipo selecionado e substitua o arquivo correspondente no repositório.</p>
+                        </div>
+                        <button id="exportBtn" class="btn primary"><i class="fa-solid fa-file-arrow-down"></i> Baixar JSON</button>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+
+        <!-- Diálogo de item -->
+        <dialog id="itemDialog">
+            <form id="itemForm" method="dialog">
+                <div class="dialog-head">
+                    <div>
+                        <span class="eyebrow">DETALHES DO CONTEÚDO</span>
+                        <h2 id="dialogTitle">Novo item</h2>
+                    </div>
+                    <button type="button" id="closeDialog" class="icon-btn" aria-label="Fechar"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div id="fields" class="fields"></div>
+                <div class="dialog-actions">
+                    <button type="button" id="cancelBtn" class="btn secondary">Cancelar</button>
+                    <button type="submit" class="btn primary"><i class="fa-solid fa-check"></i> Salvar item</button>
+                </div>
+            </form>
+        </dialog>
+
+    </div><!-- /adminProtectedContent -->
+
+    <!-- Rodapé -->
+    <div class="footer">
+        <p style="margin-top: 0.5rem; color: #888;">
+            © 2027 DM Informática <span><i class="fa-solid fa-fade fa-code"></i> </span>Todos os direitos reservados
+        </p>
+    </div>
+
+    <script src="js/auth.js"></script>
+
+</body>
+
+</html>

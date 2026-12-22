@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+	<link rel="icon" type="image/png" href="/favicon.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Central de Vídeos</title>
+    
+    <!-- CSS Unificado e Específico -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/menu.css">
+    <link rel="stylesheet" href="css/videos.css">
+
+    <!-- Ajuste visual da lupa dentro do campo de busca -->
+    <style>
+        .input-search-box {
+            position: relative;
+        }
+
+        .input-search-box .search-icon {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .input-search-box .busca {
+            box-sizing: border-box;
+            width: 100%;
+            padding-left: 44px;
+        }
+    </style>
+
+</head>
+<body>
+    <!-- Canvas de Partículas em Segundo Plano -->
+    <canvas id="particlesCanvas"></canvas>
+
+    <nav class="floating-dock">
+    <a href="index.html" class="dock-item active">
+        <i class="fa-solid fa-house"></i>
+        <span class="dock-text">Home</span>
+    </a>
+    <a href="programas.html" class="dock-item">
+        <i class="fa-solid fa-server"></i>
+        <span class="dock-text">Programas</span>
+    </a>
+    <a href="downloads.html" class="dock-item">
+        <i class="fa-solid fa-download"></i>
+        <span class="dock-text">Baixar</span>
+    </a>
+    <a href="videos.html" class="dock-item">
+        <i class="fa-solid fa-fade fa-video"></i>
+        <span class="dock-text">Vídeos</span>
+    </a>
+    <a href="servicos.html" class="dock-item"><i class="fa-solid fa-screwdriver-wrench"></i><span class="dock-text">Serviços</span></a><a href="contato.html" class="dock-item">
+        <i class="fa-solid fa-headset"></i>
+        <span class="dock-text">Suporte</span>
+    </a>
+</nav>
+
+<!-- A Logo agora fica isolada e absoluta no canto superior esquerdo -->
+<div class="brand-corner">
+  <a href="admin.html"
+   target="_blank" 
+   rel="noopener noreferrer">
+    <img src="img/logo.png" class="logo" alt="DM Informática">
+  </a>
+</div>
+    </header>
+
+    <main class="page">
+        <!-- Banner de Título com Glassmorphism -->
+        <section class="video-hero-glass">
+            <div class="badge-tech">
+                <i class="fa-solid fa-clapperboard"></i> Informática em Vídeo
+            </div>
+            <h1>Central de <span>Vídeos</span></h1>
+            <p>Explore tutoriais, dicas, cursos e soluções práticas para você, e fique por dentro das novidades e atualizações.</p>
+        </section>
+
+        <!-- Contêiner de Filtros Otimizado para Mobile -->
+        <div class="filter-wrapper">
+            <div class="input-search-box">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input 
+                    id="buscaVideo"
+                    class="busca"
+                    placeholder="Pesquisar procedimentos, protocolos, módulos..."
+                    type="text"
+                    autocomplete="off"
+                >
+            </div>
+
+            <select id="categoriaVideo" class="select-dark">
+                <option value="">Todas as Categorias</option>
+            </select>
+        </div>
+
+        <div id="contadorVideos" class="contador">
+            <i class="fa-solid fa-spinner fa-spin"></i> Indexando tutoriais médicos...
+        </div>
+
+        <!-- Grid de Vídeos Responsivo -->
+        <section class="video-grid" id="videoGrid">
+            <!-- Injetado dinamicamente via js/videos.js -->
+        </section>
+    </main>
+<!-- FAB WhatsApp - Suporte de TI -->
+<a href="https://wa.me/5531999291567?text=Ol%C3%A1%2C%20gostaria%20de%20solicitar%20uma%20avalia%C3%A7%C3%A3o%20em%20um%20computador." 
+   class="whatsapp-fab" 
+   target="_blank" 
+   rel="noopener noreferrer"
+   title="Solicitar Suporte via WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+</a>
+    <!-- ESTRUTURA DO MODAL REPRODUTOR DE VÍDEO (ADICIONAR ANTES DO </BODY>) -->
+<div id="videoModal" class="video-modal-overlay" aria-hidden="true" role="dialog">
+    <div class="video-modal-content">
+        <button id="closeModalBtn" class="modal-close-btn" aria-label="Fechar Vídeo">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        
+        <div class="iframe-responsive-box">
+            <iframe 
+                id="modalIframe" 
+                src="" 
+                title="Reprodutor de Treinamento"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                allowfullscreen>
+            </iframe>
+        </div>
+
+        <div class="modal-video-info">
+            <span id="modalVideoBadge" class="categoria-badge">Geral</span>
+            <h3 id="modalVideoTitle">Título do Treinamento</h3>
+        </div>
+    </div>
+</div>
+	
+	 <div class="footer">
+            <p style="margin-top: 0.5rem; color: #888;">
+			© 2027 DM Informática <span><i class="fa-solid fa-fade fa-code"></i> </span>Todos os direitos reservados
+			</p>
+     </div>
+	 
+    <!-- Scripts da Aplicação -->
+    <script src="js/script.js"></script>
+    <script src="js/menu.js"></script>
+    <script src="js/videos.js"></script>
+</body>
+</html>

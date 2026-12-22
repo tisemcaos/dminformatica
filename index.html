@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+	<link rel="icon" type="image/png" href="/favicon.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>DM Informática</title>
+    
+    <!-- Dependências Externas -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/menu.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/micro-matrix.css">
+</head>
+<body>
+    <!-- Canvas de Partículas em Segundo Plano -->
+    <canvas id="particlesCanvas"></canvas>
+
+    <nav class="floating-dock" aria-label="Navegação principal">
+    <a href="index.html" class="dock-item active">
+        <i class="fa-solid fa-fade fa-house"></i>
+        <span class="dock-text">Home</span>
+    </a>
+    <a href="programas.html" class="dock-item">
+        <i class="fa-solid fa-server"></i>
+        <span class="dock-text">Programas</span>
+    </a>
+    <a href="downloads.html" class="dock-item">
+        <i class="fa-solid fa-download"></i>
+        <span class="dock-text">Baixar</span>
+    </a>
+    <a href="videos.html" class="dock-item">
+        <i class="fa-solid fa-video"></i>
+        <span class="dock-text">Vídeos</span>
+    </a>
+    <a href="servicos.html" class="dock-item">
+		<i class="fa-solid fa-screwdriver-wrench"></i>
+		<span class="dock-text">Serviços</span>
+	</a>
+	<a href="contato.html" class="dock-item">
+        <i class="fa-solid fa-headset"></i>
+        <span class="dock-text">Suporte</span>
+    </a>
+</nav>
+
+
+<!-- SEÇÃO DE BARRA DE IMAGENS EXCLUSIVA PARA DESKTOP -->
+<section class="section-container desktop-only-showcase">
+    <div class="section-header">
+        <br>
+    </div>
+
+    <div class="micro-matrix-grid">
+        <!-- ITEM 1: Manutenção -->
+        <div class="micro-card">
+		<a href="https://wa.me/5531999291567?text=Ol%C3%A1%2C%20gostaria%20de%20solicitar%20uma%20manuten%C3%A7%C3%A3o%20em%20um%20computador."
+			target="_blank" 
+			rel="noopener noreferrer">
+            <div class="micro-card-flipper">
+                <div class="micro-card-front">
+                    <img src="img/showcase/manutencao.jpg" alt="Manutenção" class="card-bg">
+                    <div class="card-overlay-gradient"></div>
+                    <div class="micro-card-header">
+                        <span class="micro-icon"><i class="fa-solid fa-screwdriver-wrench"></i></span>
+                        <!-- <span class="micro-status pulse-green"></span>-->
+                    </div>
+                    <div class="micro-card-body">
+                        <h4>Manutenção</h4>
+                        <span class="micro-tag">Solução rápida e preço justo</span>
+                    </div>
+                </div>
+                <div class="micro-card-back">
+                    <img src="img/showcase/dm.png" alt="Status Storage" class="card-bg">
+                    <div class="micro-back-info">
+                        <h5>Solução rápida e preço justo</h5>
+                        <p>As melhores soluções para as necessidades do seu PC. Serviço rápido e confiável.</p>
+						<!--<span class="status-badge online">Online</span>-->
+                    </div>
+                </div>
+            </div>
+			</a>
+        </div>
+        <!-- ITEM 2: Formatação -->
+        <div class="micro-card">
+		<a href="https://wa.me/5531999291567?text=Ol%C3%A1%2C%20gostaria%20de%20solicitar%20uma%20formata%C3%A7%C3%A3o%20em%20um%20computador."
+			target="_blank" 
+			rel="noopener noreferrer">
+            <div class="micro-card-flipper">
+                <div class="micro-card-front">
+                    <img src="img/showcase/formatacao.jpg" alt="Formatação" class="card-bg">
+                    <div class="card-overlay-gradient"></div>
+                    <div class="micro-card-header">
+                        <span class="micro-icon"><i class="fa-solid fa-rotate-left"></i></span>
+                        <!-- <span class="micro-status pulse-green"></span>-->
+                    </div>
+                    <div class="micro-card-body">
+                        <h4>Formatação</h4>
+                        <span class="micro-tag">Formatação, limpeza e otimização</span>
+                    </div>
+                </div>
+                <div class="micro-card-back">
+                    <img src="img/showcase/dm.png" alt="Status Storage" class="card-bg">
+                    <div class="micro-back-info">
+                        <h5>Formatação, limpeza e otimização</h5>
+                        <p>Chega de travamentos. Formatação rápida e segura. </p> 
+						<p>Dê uma vida nova ao seu PC hoje mesmo.</p>
+                         <!--<span class="status-badge online">Online</span>-->
+                    </div>
+                </div>
+            </div>
+			</a>
+        </div>
+
+        <!-- ITEM 3: Redes & Wi-Fi-->
+        <div class="micro-card">
+		<a href="https://wa.me/5531999291567?text=Ol%C3%A1%2C%20gostaria%20de%20solicitar%20uma%20avalia%C3%A7%C3%A3o%20em%20uma%20conex%C3%A3o%20de%20redes."
+			target="_blank" 
+			rel="noopener noreferrer">
+            <div class="micro-card-flipper">
+                <div class="micro-card-front">
+                    <img src="img/showcase/redes.png" alt="Redes" class="card-bg">
+                    <div class="card-overlay-gradient"></div>
+                    <div class="micro-card-header">
+                        <span class="micro-icon"><i class="fa-solid fa-network-wired"></i></span>
+                        <!-- <span class="micro-status pulse-green"></span>-->
+                    </div>
+                    <div class="micro-card-body">
+                        <h4>Redes & Wi-Fi</h4>
+                        <span class="micro-tag">Conexão que acompanha o seu ritmo</span>
+                    </div>
+                </div>
+                <div class="micro-card-back">
+                    <img src="img/showcase/dm.png" alt="Status Rede" class="card-bg">
+                    <div class="micro-back-info">
+                        <h5>Conexão que acompanha o seu ritmo</h5>
+                        <p>Sua empresa sempre online e segura com uma infraestrutura de rede sem gargalos.</p>
+                         <!--<span class="status-badge online">10 Gbps Active</span>-->
+                    </div>
+                </div>
+            </div>
+			</a>
+        </div>
+
+        <!-- ITEM 4: Programas Essenciais -->
+        <div class="micro-card">
+		<a href="https://wa.me/5531999291567?text=Ol%C3%A1%2C%20gostaria%20de%20instalar%20alguns%20programas%20em%20meu%20computador."
+			target="_blank" 
+			rel="noopener noreferrer">
+            <div class="micro-card-flipper">
+                <div class="micro-card-front">
+                    <img src="img/showcase/offices.jpg" alt="Sistemas" class="card-bg">
+                    <div class="card-overlay-gradient"></div>
+                    <div class="micro-card-header">
+                        <span class="micro-icon"><i class="fa-regular fa-window-restore"></i></span>
+                         <!--<span class="micro-status pulse-green"></span> -->
+                    </div>
+                    <div class="micro-card-body">
+                        <h4>Programas Essenciais</h4>
+                        <span class="micro-tag">Programas seguros e configurados do jeito certo</span>
+                    </div>
+                </div>
+                <div class="micro-card-back">
+                    <img src="img/showcase/dm.png" alt="Status ERP" class="card-bg">
+                    <div class="micro-back-info">
+                        <h5>Programas originais, seguros e configurados do jeito certo</h5>
+                        <p>Instalação limpa e segura: seu computador rodando liso desde o primeiro clique.</p>
+                         <!--<span class="status-badge version">v4.8 Homologado</span> -->
+                    </div>
+                </div>
+            </div>
+			</a>
+        </div>
+
+        <!-- ITEM 5: Games -->
+        <div class="micro-card">
+		<a href="https://wa.me/5531999291567?text=Ol%C3%A1%2C%20gostaria%20de%20instalar%20alguns%20jogos%20em%20meu%20computador."
+			target="_blank" 
+			rel="noopener noreferrer">
+            <div class="micro-card-flipper">
+                <div class="micro-card-front">
+                    <img src="img/showcase/gamer.jpg" alt="Games" class="card-bg">
+                    <div class="card-overlay-gradient"></div>
+                    <div class="micro-card-header">
+                        <span class="micro-icon"><i class="fa-solid fa-gamepad"></i></span>
+                        <!-- <span class="micro-status pulse-green"></span>-->
+                    </div>
+                    <div class="micro-card-body">
+                        <h4>Games</h4>
+                        <span class="micro-tag">Seus jogos favoritos prontos para rodar</span>
+                    </div>
+                </div>
+                <div class="micro-card-back">
+                    <img src="img/showcase/dm.png" alt="Status Workstation" class="card-bg">
+                    <div class="micro-back-info">
+                        <h5>Seus jogos favoritos prontos para rodar</h5>
+                        <p>Instalação rápida, segura e otimizada para máxima performance. Menos tempo configurando, mais tempo jogando.</p>
+                         <!--<span class="status-badge online">100% Operacional</span>-->
+                    </div>
+                </div>
+            </div>
+			</a>
+        </div>
+
+        <!-- ITEM 6: Upgrade -->
+        <div class="micro-card">
+		<a href="https://wa.me/5531999291567?text=Ol%C3%A1%2C%20gostaria%20de%20realizar%20um%20upgrade%20no%20meu%20computador."
+			target="_blank" 
+			rel="noopener noreferrer">
+            <div class="micro-card-flipper">
+                <div class="micro-card-front">
+                    <img src="img/showcase/upgrade.png" alt="Upgrade" class="card-bg">
+                    <div class="card-overlay-gradient"></div>
+                    <div class="micro-card-header">
+                        <span class="micro-icon"><i class="fa-solid fa-arrow-up-from-bracket"></i></span>
+                        <!-- <span class="micro-status pulse-orange"></span>-->
+                    </div>
+                    <div class="micro-card-body">
+                        <h4>Upgrade</h4>
+                        <span class="micro-tag">O básico ficou para trás</span>
+                    </div>
+                </div>
+                <div class="micro-card-back">
+                    <img src="img/showcase/dm.png" alt="Status Suporte" class="card-bg">
+                    <div class="micro-back-info">
+                        <h5>O básico ficou para trás</h5>
+                        <p>O mesmo gabinete, uma máquina completamente nova.</p>
+                         <!--<span class="status-badge warning">Em Atendimento</span>-->
+                    </div>
+                </div>
+            </div>
+			</a>
+        </div>
+
+        <!-- ITEM 7: Suporte Geral -->
+        <div class="micro-card">
+		<a href="https://wa.me/5531999291567?text=Ol%C3%A1%2C%20gostaria%20de%20solicitar%20uma%20avalia%C3%A7%C3%A3o%20em%20um%20computador."
+			target="_blank" 
+			rel="noopener noreferrer">
+            <div class="micro-card-flipper">
+                <div class="micro-card-front">
+                    <img src="img/showcase/suporte.png" alt="Suporte" class="card-bg">
+                    <div class="card-overlay-gradient"></div>
+                    <div class="micro-card-header">
+                        <span class="micro-icon"><i class="fa-solid fa-headset"></i></span>
+                       <!--  <span class="micro-status pulse-green"></span>-->
+                    </div>
+                    <div class="micro-card-body">
+                        <h4>Suporte Geral</h4>
+                        <span class="micro-tag">Clique e chame no WhatsApp.</span>
+                    </div>
+                </div>
+                <div class="micro-card-back">
+                    <img src="img/showcase/dm.png" alt="Status Chamados" class="card-bg">
+                    <div class="micro-back-info">
+                        <h5>Suporte técnico rápido e de confiança</h5>
+                        <p>Mais desempenho para o seu computador, mais tranquilidade para você.</p>
+                         <span class="status-badge online">Online</span>
+                    </div>
+                </div>
+            </div>
+			</a>
+        </div>
+    </div>
+</section>
+
+    <!-- Canvas de Partículas Neural Mesh -->
+    <canvas id="particlesCanvas"></canvas>
+
+    <!-- Branding isolado superior esquerdo -->
+    <div class="brand-corner">
+  <a href="admin.html"
+   target="_blank" 
+   rel="noopener noreferrer">
+    <img src="img/logo.png" class="logo" alt="DM Informática">
+  </a>
+</div>
+
+<main class="page">
+    <!-- Hero Section -->
+    <section class="hero-glass">
+        <div class="badge-tech">
+            <i class="fa-solid fa-shield-halved" ></i>
+            DM Informática
+        </div> <br>
+
+        <fg> Seu computador no <span>máximo</span>.<br>
+		Sua <span>tecnologia</span> sem limites.</fg>
+
+        <p>
+            Formatação, manutenção e upgrades de hardware para transformar
+            o desempenho do seu computador. Soluções inteligentes, tecnologia
+            de qualidade e confiança em cada serviço.
+        </p>
+  </section>
+            
+            <div class="hero-actions">
+                <a class="btn btn-primary" href="servicos.html"style = "color: black;">
+                    <span>Conheça nossos serviços </span>
+                    <i class="fa-beat fa-solid fa-arrow-right"></i>
+                </a>
+                <a class="btn btn-secondary" href="https://wa.me/5531999291567?text=Ol%C3%A1%2C%20gostaria%20de%20solicitar%20uma%20avalia%C3%A7%C3%A3o%20em%20um%20computador." style = "color: black;" >
+                    <i class="fa-shake fa-solid fa-phone-volume"></i> Atendimento Rápido 
+                </a>
+            </div>
+      
+
+        <!-- Grid de Telemetria -->
+        <section class="cards-grid">
+            <a href="programas.html" class="card-item">
+                <div class="card-header">
+                    <span class="card-icon-glow"><i class="fa-beat-fade fa-solid fa-server"></i></span>
+                    <span class="tag-version">Windows</span>
+                </div>
+                <h3>Programas</h3>
+                <p>Instalação simples, rápida e segura direto no seu computador.</p>
+            </a>
+
+            <a href="downloads.html" class="card-item">
+                <div class="card-header">
+                    <span class="card-icon-glow"><i class="fa-beat-fade fa-solid fa-box-archive"></i></span>
+                    <span class="tag-version">.exe / .apk</span>
+                </div>
+                <h3>Downloads</h3>
+                <p>Baixe com tranquilidade: sem redirecionamentos irritantes nem arquivos duvidosos.</p>
+            </a>
+
+            <a href="videos.html" class="card-item">
+                <div class="card-header">
+                    <span class="card-icon-glow"><i class="fa-beat-fade fa-solid fa-circle-play"></i></span>
+                    <span class="tag-counter">Em Destaque</span>
+                </div>
+                <h3>Vídeos e Tutoriais</h3>
+                <p>Vídeos sobre as mais avançadas tecnologias, e tutoriais para você.</p>
+            </a>
+
+            <a href="contato.html" class="card-item">
+                <div class="card-header">
+                    <span class="card-icon-glow"><i class="fa-beat-fade fa-solid fa-headset"></i></span>
+                    <span class="pulse-green">Online</span>
+                    <!--<span class="pulse-orange">24/7</span>-->
+                </div>
+                <h3>Suporte Técnico</h3>
+                <p>Abertura de chamados e assistência remota imediata.</p>
+            </a>
+        </section>
+        
+<footer class="dm-footer">
+        <!-- SEÇÃO 1: DESTAQUES DE VÍDEOS RECENTES (ÚNICA INSTÂNCIA) -->
+        <section class="section-container">
+            <div class="section-header">
+                <h2><i class="fa-solid fa-bounce fa-fire text-orange"></i> Vídeos em <span>Destaque</span></h2>
+                <a href="videos.html" class="link-more">Ver todos os vídeos →</a>
+            </div>
+            <div class="featured-videos-grid" id="latestVideosContainer">
+                <!-- Skeleton Loader -->
+                <div class="video-card-skeleton">Carregando tutoriais...</div>
+            </div>
+        </section>
+		<br><br>
+<footer class="dm-footer">
+        <!-- SEÇÃO 2: ARTIGOS & INOVAÇÕES HEALTHTECH -->
+        <section class="section-container">
+            <div class="section-header">
+                <h2><i class="fa-solid fa-bounce fa-newspaper text-orange"></i> Artigos & <span>Inovações</span></h2>
+				<a href="artigos.html" class="link-more">Ver todos os artigos →</a>
+            </div>
+            <div class="articles-grid" id="articlesContainer">
+                <div class="skeleton-card">Carregando artigos...</div>
+            </div>
+        </section>
+    </main>
+
+    <!-- RODAPÉ CYBER / NEON - DM INFORMÁTICA -->
+    <footer class="dm-footer">
+        <div class="dm-footer__glow" aria-hidden="true"></div>
+
+        <div class="dm-footer__inner">
+            <div class="dm-footer__top">
+                <section class="dm-footer__brand">
+                    <a class="dm-footer__logo" href="index.html" aria-label="DM Informática - página inicial">
+                        <img src="img/logo.png" alt="DM Informática">
+                        <span>DM <strong>INFORMÁTICA</strong></span>
+                    </a>
+
+                    <p class="dm-footer__tagline">
+                        Tecnologia inteligente. Desempenho sem limites.
+                    </p>
+
+                    <p class="dm-footer__description">
+                        Soluções em manutenção, formatação, upgrades e suporte técnico
+                        para manter sua tecnologia sempre em alto nível.
+                    </p>
+
+                    <a class="dm-footer__whatsapp"
+                       href="https://wa.me/5531999291567?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20DM%20Inform%C3%A1tica%20e%20gostaria%20de%20atendimento."
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                        <span>Fale com a DM Informática</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                    </a>
+                </section>
+
+                <nav class="dm-footer__column" aria-label="Links rápidos">
+                    <h2><span class="dm-footer__heading-icon"><i class="fa-solid fa-link"></i></span> Links rápidos</h2>
+                    <a href="index.html">Início</a>
+                    <a href="programas.html">Programas</a>
+                    <a href="downloads.html">Downloads</a>
+                    <a href="videos.html">Vídeos e Tutoriais</a>
+                    <a href="artigos.html">Artigos</a>
+                    <a href="servicos.html">Nossos serviços</a>
+                    <a href="contato.html">Suporte e contato</a>
+                </nav>
+
+                <section class="dm-footer__column dm-footer__social">
+                    <h2><span class="dm-footer__heading-icon"><i class="fa-solid fa-satellite-dish"></i></span> Conecte-se</h2>
+                    <p>Acompanhe novidades, dicas e conteúdos de tecnologia.</p>
+
+                    <!-- Substitua os endereços abaixo pelos perfis oficiais da DM Informática. -->
+                    <div class="dm-footer__social-links">
+                        <a href="https://www.instagram.com/tisemcaos" target="_blank" rel="noopener noreferrer"
+                           aria-label="Instagram" title="Instagram">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="https://www.youtube.com/@TiSemCaos" target="_blank" rel="noopener noreferrer"
+                           aria-label="YouTube" title="YouTube">
+                            <i class="fa-brands fa-youtube"></i>
+                        </a>
+                        <a href="https://github.com/DougDiasInfo" target="_blank" rel="noopener noreferrer"
+                           aria-label="GitHub" title="GitHub">
+                            <i class="fa-brands fa-github"></i>
+                        </a>
+                        <a href="https://wa.me/5531999291567" target="_blank" rel="noopener noreferrer"
+                           aria-label="WhatsApp" title="WhatsApp">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </a>
+                    </div>
+
+                    <span class="dm-footer__social-note">Estamos a uma mensagem de distância.</span>
+                </section>
+            </div>
+
+            <div class="dm-footer__techline" aria-hidden="true">
+                <span></span><i class="fa-solid fa-microchip"></i><span></span>
+            </div>
+
+            <div class="dm-footer__motto">
+                <span class="dm-footer__motto-mark">&lt; DM /&gt;</span>
+                <p>Seu computador no <strong>máximo</strong>. Sua tecnologia <strong>sem limites</strong>.</p>
+            </div>
+
+            <div class="dm-footer__bottom">
+                <p>© 2027 <strong>DM Informática</strong>.<span><i class="fa-solid fa-fade fa-code"></i> </span> Todos os direitos reservados.</p>
+                <a href="index.html" aria-label="Voltar ao início">
+                    Feito para conectar você à tecnologia <span><i class="fa-solid fa-fade fa-arrow-up"></i></span>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+	
+	<br><br><br>
+
+    <!-- FAB WhatsApp - Suporte de TI -->
+    <a href="https://wa.me/5531999291567?text=Ol%C3%A1%2C%20gostaria%20de%20solicitar%20uma%20avalia%C3%A7%C3%A3o%20em%20um%20computador." 
+       class="whatsapp-fab" 
+       target="_blank" 
+       rel="noopener noreferrer"
+       title="Solicitar Suporte via WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Player dos vídeos em destaque -->
+    <div id="latestVideoPlayer" class="latest-video-player" aria-hidden="true">
+        <div class="latest-video-player__backdrop" data-player-close></div>
+        <section class="latest-video-player__dialog" role="dialog" aria-modal="true" aria-labelledby="latestVideoPlayerTitle">
+            <div class="latest-video-player__header">
+                <h2 id="latestVideoPlayerTitle">Reproduzindo vídeo</h2>
+                <button type="button" class="latest-video-player__close" aria-label="Fechar player" data-player-close>
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="latestVideoPlayerContent" class="latest-video-player__content"></div>
+        </section>
+    </div>
+
+    <style>
+        .latest-video-player { position: fixed; inset: 0; z-index: 10000; display: none; align-items: center; justify-content: center; padding: 20px; }
+        .latest-video-player.is-open { display: flex; }
+        .latest-video-player__backdrop { position: absolute; inset: 0; background: rgba(0,0,0,.86); backdrop-filter: blur(7px); }
+        .latest-video-player__dialog { position: relative; z-index: 1; width: min(100%, 960px); max-height: 92vh; overflow: auto; background: #11131b; border: 1px solid rgba(255,255,255,.14); border-radius: 16px; box-shadow: 0 25px 90px rgba(0,0,0,.65); }
+        .latest-video-player__header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 18px; border-bottom: 1px solid rgba(255,255,255,.1); }
+        .latest-video-player__header h2 { margin: 0; color: #fff; font-size: clamp(15px, 2.5vw, 20px); line-height: 1.35; }
+        .latest-video-player__close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    z-index: 10;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #eb823d;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.25s ease;
+}
+        .latest-video-player__close:hover { background: #ff6b1a; border-color: #ff6b1a; transform: rotate(90deg);}
+        .latest-video-player__content { width: 100%; aspect-ratio: 16 / 9; background: #000; }
+        .latest-video-player__content video, .latest-video-player__content iframe { display: block; width: 100%; height: 100%; border: 0; background: #000; }
+        .latest-video-player__error { display: grid; place-items: center; min-height: 220px; padding: 24px; color: #fff; text-align: center; }
+        .latest-videos-grid .video-card, #latestVideosContainer .video-card { cursor: pointer; }
+        #latestVideosContainer .video-card:focus-visible { outline: 2px solid #ff8b4b; outline-offset: 4px; }
+        #latestVideosContainer .btn-watch-glow { cursor: pointer; }
+        body.latest-video-playing { overflow: hidden; }
+        @media (max-width: 600px) { .latest-video-player { padding: 10px; } .latest-video-player__dialog { border-radius: 12px; } .latest-video-player__header { padding: 11px 13px; } }
+    </style>
+
+    <!-- Scripts da Aplicação (Com a ordem correta de dependências) -->
+    <script src="js/script.js" defer></script>
+    <script src="js/menu.js" defer></script>
+    <script src="js/home-loader.js" defer></script>
+    <script src="js/latest-videos.js" defer></script>
+    <script src="js/compact-dock-gsap.js" defer></script>
+    <script src="js/micro-matrix-gsap.js" defer></script>
+</body>
+</html>

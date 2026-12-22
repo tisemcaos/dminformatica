@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#0c0d12">
+    <title>Criador de páginas</title>
+    <link rel="icon" href="img/logo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/gerador.css">
+    <script defer src="js/gerador.js"></script>
+</head>
+
+<body>
+
+    <!-- Barra superior -->
+    <header class="topbar">
+        <a class="brand" href="admin.html">
+            <img src="img/logo.png" alt="">
+            <span>DM Informática<small>CRIADOR DE PÁGINAS</small></span>
+        </a>
+        <div class="top-actions">
+            <a class="top-link" href="admin.html"><i class="fa-solid fa-arrow-left"></i> Voltar ao administrador</a>
+            <a class="top-link" href="programas.html" target="_blank" rel="noopener"><i class="fa-solid fa-up-right-from-square"></i> Ver programas</a>
+        </div>
+    </header>
+
+    <main class="shell">
+
+        <!-- Introdução -->
+        <section class="intro">
+            <span class="eyebrow"><i class="fa-solid fa-wand-magic-sparkles"></i> FERRAMENTA DE PUBLICAÇÃO</span>
+            <h1>Crie páginas <em>sem programar.</em></h1>
+            <p>Monte uma página individual para seu programa, visualize o resultado e exporte o HTML pronto para publicar no GitHub Pages.</p>
+        </section>
+
+        <!-- Aviso -->
+        <div class="notice">
+            <i class="fa-solid fa-circle-info"></i>
+            <div>
+                <b>Como funciona a publicação</b>
+                <p>O gerador prepara dois arquivos: a página HTML e uma cópia atualizada do <code>config/catalog.json</code>. Baixe ambos e envie-os ao repositório. O GitHub Pages não grava diretamente no site pelo navegador.</p>
+            </div>
+        </div>
+
+        <div class="workspace">
+
+            <!-- ETAPA 1 — Editor -->
+            <section class="panel editor-panel">
+                <div class="panel-heading">
+                    <div>
+                        <span class="eyebrow">ETAPA 1</span>
+                        <h2>Conteúdo da página</h2>
+                        <p>Os campos com * são obrigatórios.</p>
+                    </div>
+                    <span class="step-icon"><i class="fa-solid fa-pen-to-square"></i></span>
+                </div>
+
+                <form id="pageForm">
+
+                    <div class="field">
+                        <label for="title">Título do programa *</label>
+                        <input id="title" name="title" required maxlength="90" placeholder="Ex.: Ferramenta de Backup">
+                    </div>
+
+                    <div class="field">
+                        <label for="slug">Nome do arquivo / URL *</label>
+                        <div class="slug-wrap">
+                            <span>paginas/</span>
+                            <input id="slug" name="slug" required pattern="[a-z0-9]+(?:-[a-z0-9]+)*" placeholder="ferramenta-de-backup">
+                            <span>.html</span>
+                        </div>
+                        <small>Gerado automaticamente pelo título. Você pode personalizar.</small>
+                    </div>
+
+                    <div class="field-row">
+                        <div class="field">
+                            <label for="category">Categoria *</label>
+                            <input id="category" name="category" required placeholder="Utilitários">
+                        </div>
+                        <div class="field">
+                            <label for="version">Versão (opcional)</label>
+                            <input id="version" name="version" placeholder="1.0">
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="description">Descrição curta *</label>
+                        <textarea id="description" name="description" required rows="2" maxlength="220" placeholder="Resumo que aparecerá no catálogo de programas."></textarea>
+                    </div>
+
+                    <div class="field">
+                        <label for="intro">Mensagem de apresentação *</label>
+                        <textarea id="intro" name="intro" required rows="3" placeholder="Apresente o programa e explique o que ele faz."></textarea>
+                    </div>
+
+                    <div class="field">
+                        <label for="body">Conteúdo da página *</label>
+                        <textarea id="body" name="body" required rows="7" placeholder="Descreva recursos, benefícios, instruções de uso e outras informações. Separe os parágrafos com uma linha em branco."></textarea>
+                        <small>Use linhas em branco para separar os parágrafos.</small>
+                    </div>
+
+                    <div class="field">
+                        <label for="image">URL da imagem de capa (opcional)</label>
+                        <input id="image" name="image" type="url" placeholder="https://...">
+                        <small>Use uma imagem hospedada em endereço público.</small>
+                    </div>
+
+                    <div class="field">
+                        <label for="video">URL do vídeo (opcional)</label>
+                        <input id="video" name="video" type="url" placeholder="Link do YouTube ou arquivo MP4">
+                    </div>
+
+                    <div class="field">
+                        <label for="features">Funcionalidades (opcional)</label>
+                        <textarea id="features" name="features" rows="4" placeholder="Uma funcionalidade por linha&#10;Ex.: Interface simples&#10;Backup automático"></textarea>
+                    </div>
+
+                    <div class="subsection"><i class="fa-solid fa-link"></i> Botão principal (opcional)</div>
+
+                    <div class="field-row">
+                        <div class="field">
+                            <label for="buttonText">Texto do botão</label>
+                            <input id="buttonText" name="buttonText" placeholder="Acessar site oficial">
+                        </div>
+                        <div class="field">
+                            <label for="buttonUrl">Link do botão</label>
+                            <input id="buttonUrl" name="buttonUrl" type="url" placeholder="https://...">
+                        </div>
+                    </div>
+
+                    <div class="field-row">
+                        <div class="field">
+                            <label for="download">Link para download (opcional)</label>
+                            <input id="download" name="download" type="url" placeholder="https://...">
+                        </div>
+                        <div class="field">
+                            <label for="icon">Ícone Font Awesome</label>
+                            <input id="icon" name="icon" value="fa-laptop-code" placeholder="fa-laptop-code">
+                        </div>
+                    </div>
+
+                    <label class="checkline">
+                        <input id="featured" name="featured" type="checkbox" checked>
+                        Destacar este programa no catálogo
+                    </label>
+
+                    <div class="form-actions">
+                        <button class="btn primary" type="button" id="previewBtn"><i class="fa-solid fa-eye"></i> Atualizar prévia</button>
+                        <button class="btn secondary" type="button" id="saveDraftBtn"><i class="fa-solid fa-floppy-disk"></i> Salvar rascunho</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Coluna lateral -->
+            <aside class="side-column">
+
+                <!-- ETAPA 2 — Pré-visualização -->
+                <section class="panel preview-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <span class="eyebrow">ETAPA 2</span>
+                            <h2>Pré-visualização</h2>
+                            <p>Veja como a página ficará publicada.</p>
+                        </div>
+                        <span class="step-icon"><i class="fa-solid fa-display"></i></span>
+                    </div>
+                    <iframe id="previewFrame" title="Pré-visualização da página gerada" sandbox="allow-scripts allow-same-origin"></iframe>
+                </section>
+
+                <!-- ETAPA 3 — Exportação -->
+                <section class="panel export-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <span class="eyebrow">ETAPA 3</span>
+                            <h2>Gerar arquivos</h2>
+                            <p>Exporte a página e atualize o catálogo.</p>
+                        </div>
+                        <span class="step-icon"><i class="fa-solid fa-file-export"></i></span>
+                    </div>
+
+                    <div class="export-note">
+                        <i class="fa-brands fa-github"></i>
+                        <span>O programa será cadastrado na lista de <b>Programas</b>, com link para a página individual.</span>
+                    </div>
+
+                    <button class="btn primary full" type="button" id="generateBtn"><i class="fa-solid fa-file-code"></i> Gerar e baixar arquivos</button>
+                    <button class="btn secondary full" type="button" id="importCatalogBtn"><i class="fa-solid fa-file-import"></i> Importar catalog.json</button>
+                    <input id="catalogFile" type="file" accept=".json,application/json" hidden>
+
+                    <p class="status" id="status" role="status" aria-live="polite">Importe o catálogo atual se estiver trabalhando localmente ou selecione o arquivo quando solicitado.</p>
+                </section>
+
+                <!-- Edição de página publicada -->
+                <section class="panel edit-existing-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <span class="eyebrow">EDIÇÃO</span>
+                            <h2>Editar página publicada</h2>
+                            <p>O gerador consulta o GitHub e lista automaticamente os arquivos HTML existentes na pasta <code>paginas/</code>.</p>
+                        </div>
+                        <span class="step-icon"><i class="fa-solid fa-file-pen"></i></span>
+                    </div>
+
+                    <button class="btn secondary full" type="button" id="refreshPagesBtn"><i class="fa-brands fa-github"></i> Buscar páginas no GitHub</button>
+
+                    <div class="field page-select-field">
+                        <label for="publishedPages">Página publicada</label>
+                        <select id="publishedPages" disabled>
+                            <option value="">Carregando páginas do repositório...</option>
+                        </select>
+                    </div>
+
+                    <button class="btn primary full" type="button" id="editSelectedPageBtn" disabled><i class="fa-solid fa-pen-to-square"></i> Editar página selecionada</button>
+
+                    <p class="status" id="editPageHelp" role="status">Carregue o catalog.json e busque as páginas no GitHub. Depois selecione uma página e clique em “Editar página selecionada”.</p>
+                </section>
+
+                <!-- Rascunhos -->
+                <section class="panel drafts-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <span class="eyebrow">LOCAL</span>
+                            <h2>Rascunhos salvos</h2>
+                            <p>Armazenados somente neste navegador.</p>
+                        </div>
+                    </div>
+                    <div id="draftList" class="draft-list">
+                        <p class="muted">Nenhum rascunho salvo.</p>
+                    </div>
+                </section>
+
+            </aside>
+        </div>
+
+        <footer>© 2026 DM Informática · Criador de páginas</footer>
+
+    </main>
+
+</body>
+
+</html>
