@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+	<link rel="icon" type="image/png" href="/favicon.png">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#101116">
+    <title>Bipes da BIOS</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/diag-global.css">
+    <style>
+        .module-intro {
+            margin: 28px 0;
+            padding: 24px;
+            border: 1px solid #343640;
+            border-radius: 18px;
+            background: linear-gradient(135deg, #1b2028, #14161d);
+        }
+
+        .module-intro h1 { margin: 8px 0; }
+
+        .module-intro p {
+            color: #c2c5ce;
+            line-height: 1.65;
+        }
+
+        .beep-tools {
+            display: grid;
+            grid-template-columns: 1fr 220px;
+            gap: 12px;
+            margin: 22px 0;
+        }
+
+        .beep-tools input,
+        .beep-tools select {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #414550;
+            border-radius: 12px;
+            background: #171a22;
+            color: #fff;
+        }
+
+        .beep-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 14px;
+        }
+
+        .beep-card,
+        .info-panel {
+            border: 1px solid #343640;
+            border-radius: 16px;
+            background: #171a22;
+            padding: 18px;
+        }
+
+        .beep-card h3 { margin: 0 0 8px; }
+
+        .beep-card p,
+        .info-panel p,
+        .info-panel li {
+            color: #c7cad2;
+            line-height: 1.55;
+        }
+
+        .beep-card .code {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #8ed9b1;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 4px 9px;
+            border-radius: 99px;
+            background: #293b34;
+            color: #a9e7c6;
+            font-size: .78rem;
+            margin: 4px 4px 8px 0;
+        }
+
+        .notice {
+            border-left: 4px solid #e5b85c;
+            padding: 12px 16px;
+            background: #30291b;
+            border-radius: 8px;
+            color: #f3dfb3;
+            margin: 18px 0;
+            line-height: 1.6;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 14px;
+            margin: 18px 0;
+        }
+
+        .ref-list a {
+            display: block;
+            color: #9bd9ff;
+            margin: 9px 0;
+            overflow-wrap: anywhere;
+        }
+
+        .steps { padding-left: 22px; }
+
+        .hidden { display: none !important; }
+
+        @media (max-width: 650px) {
+            .beep-tools { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Barra superior -->
+    <header class="topbar">
+        <a class="brand" href="index.html">
+            <img src="../img/logo.png" alt="DM Informática">
+            <span>DM Diagnóstico<small>Central técnica de diagnóstico</small></span>
+        </a>
+        <nav>
+            <a href="index.html"><i class="fa-solid fa-house"></i> Início</a>
+            <a href="diagnosticos.html"><i class="fa-solid fa-magnifying-glass"></i> Pesquisa</a>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <!-- Introdução do módulo -->
+        <section class="module-intro">
+			<span class="contact-eyebrow"><i class="fa-solid fa-satellite-dish"></i> MÓDULO DE DIAGNÓSTICO</span>
+            <h1><span><i class="fa-solid fa-volume-high"></i></span> Bipes da <span>BIOS / POST</span></h1>
+            <p>Consulte padrões sonoros por quantidade, duração e plataforma. A tabela AMI clássica abaixo é uma referência histórica publicada pela ASRock; ela não deve ser aplicada automaticamente a qualquer placa-mãe ou computador.</p>
+        </section>
+<!--
+        <div class="notice">
+            <strong>Atenção:</strong> “4 bipes” isoladamente não fecha diagnóstico. Confirme se são curtos ou longos, se há pausas, repetição, fabricante, modelo e versão de BIOS/UEFI. Fabricantes podem personalizar códigos e até usar LEDs ou códigos POST em vez de bipes.
+        </div>
+-->
+        <!-- Consulta rápida -->
+        <section class="section-head">
+            <div>
+                <span class="eyebrow">CONSULTA RÁPIDA</span>
+                <h2>Localizar um padrão</h2>
+            </div>
+        </section>
+
+        <div class="beep-tools">
+            <input id="beepSearch" type="search" placeholder="Ex.: 4 bipes, 5 curtos, AMI, Dell, sem vídeo..." aria-label="Pesquisar código de bipes">
+            <select id="beepType" aria-label="Filtrar tipo">
+                <option value="all">Todos os padrões</option>
+                <option value="ami">AMI BIOS clássica</option>
+                <option value="uefi">AMI UEFI / casos específicos</option>
+            </select>
+        </div>
+
+        <div id="beepResults" class="beep-grid"></div>
+
+        <!-- Diagnóstico guiado -->
+        <section class="section-head">
+            <div>
+                <span class="eyebrow">DIAGNÓSTICO GUIADO</span>
+                <h2>Como investigar corretamente</h2>
+            </div>
+        </section>
+
+        <div class="info-grid">
+
+            <article class="info-panel">
+                <h3>1. Registre o padrão</h3>
+                <ul class="steps">
+                    <li>Conte os bipes e diferencie curtos de longos.</li>
+                    <li>Registre pausas e se a sequência se repete.</li>
+                    <li>Grave o som e, se possível, filme LEDs/display POST.</li>
+                </ul>
+            </article>
+
+            <article class="info-panel">
+                <h3>2. Identifique o equipamento</h3>
+                <ul class="steps">
+                    <li>Marca e modelo completo do computador ou placa-mãe.</li>
+                    <li>Revisão da placa impressa no PCB.</li>
+                    <li>Modelo do processador e versão de BIOS/UEFI, se disponíveis.</li>
+                </ul>
+            </article>
+
+            <article class="info-panel">
+                <h3>3. Consulte a fonte correta</h3>
+                <ul class="steps">
+                    <li>Abra o manual/FAQ oficial do modelo exato.</li>
+                    <li>Confirme se a tabela se refere ao BIOS/UEFI instalado.</li>
+                    <li>Não misture AMI clássica, AMI UEFI, Award, Phoenix e códigos proprietários.</li>
+                </ul>
+            </article>
+
+            <article class="info-panel">
+                <h3>4. Faça testes direcionados</h3>
+                <ul class="steps">
+                    <li>Desligue e desconecte o equipamento antes de mexer internamente.</li>
+                    <li>Use proteção contra descarga eletrostática.</li>
+                    <li>Teste apenas o subsistema indicado pela documentação e confirme com teste cruzado.</li>
+                </ul>
+            </article>
+
+        </div>
+
+        <!-- Referência documentada -->
+        <section class="section-head">
+            <div>
+                <span class="eyebrow">REFERÊNCIA DOCUMENTADA</span>
+                <h2>AMI BIOS clássica — 1 a 11 bipes curtos</h2>
+            </div>
+        </section>
+
+        <p>Esta tabela reproduz os significados publicados na FAQ da ASRock para códigos AMI BIOS (pergunta datada de 2002). É uma referência histórica, não uma garantia de que uma placa atual utilize a mesma tabela.</p>
+
+        <div id="amiTable" class="beep-grid"></div>
+
+        <!-- Outras implementações -->
+        <section class="section-head">
+            <div>
+                <span class="eyebrow">OUTRAS IMPLEMENTAÇÕES</span>
+                <h2>Casos específicos documentados</h2>
+            </div>
+        </section>
+
+        <div class="info-grid">
+
+            <article class="info-panel">
+                <span class="tag">ASRock · AMI UEFI · plataformas indicadas na FAQ</span>
+                <h3>5 bipes longos / ausência de VGA</h3>
+                <p>A FAQ da ASRock descreve um cenário AM1/FM2/FM2+ em que cinco bipes longos indicam que o sistema não reconheceu os gráficos. Alguns processadores AMD dessas famílias não possuem vídeo integrado e podem exigir placa de vídeo dedicada.</p>
+                <p><strong>Teste:</strong> confirme o modelo exato do processador e se ele possui iGPU; confira a placa de vídeo e alimentação conforme o manual.</p>
+                <a href="https://www.asrock.com/support/faq.asp?k=beep" target="_blank" rel="noopener">Abrir FAQ oficial ASRock</a>
+            </article>
+
+            <article class="info-panel">
+                <span class="tag">AMI UEFI · tabela específica ASRock</span>
+                <h3>3 bipes longos / memória ausente</h3>
+                <p>A mesma FAQ apresenta, para a implementação UEFI ali descrita, 3 bipes longos para ausência de memória, acompanhados do código de debug 53. Não generalizar para todas as placas.</p>
+                <p><strong>Teste:</strong> consulte o manual do modelo e confira módulos/slots apenas com o equipamento desenergizado.</p>
+                <a href="https://www.asrock.com/support/faq.asp?k=beep" target="_blank" rel="noopener">Abrir tabela AMI UEFI da ASRock</a>
+            </article>
+
+        </div>
+
+        <!-- Procedimento base -->
+        <section class="section-head">
+            <div>
+                <span class="eyebrow">PROCEDIMENTO BASE</span>
+                <h2>Testes e soluções sem trocar peças às cegas</h2>
+            </div>
+        </section>
+
+        <div class="info-panel">
+            <h3>Sequência de testes</h3>
+            <ol class="steps">
+                <li>Registrar padrão completo: quantidade, duração, pausas e repetição.</li>
+                <li>Identificar fabricante, modelo, revisão da placa e processador.</li>
+                <li>Consultar manual e suporte oficial do modelo; localizar a tabela de beep/POST.</li>
+                <li>Comparar o código sonoro com LEDs CPU/DRAM/VGA/BOOT ou display POST.</li>
+                <li>Executar teste físico somente no subsistema indicado. Para RAM, testar um módulo por vez e slots recomendados; para vídeo, confirmar iGPU/GPU, cabos e alimentação; para CPU, verificar compatibilidade, BIOS mínima, EPS e socket.</li>
+                <li>Fazer teste cruzado com componente compatível conhecido como funcional, se disponível.</li>
+                <li>Registrar resultados e validar a correção repetindo a inicialização.</li>
+            </ol>
+
+            <h3>Cuidados</h3>
+            <ul class="steps">
+                <li>Nunca instale/remova CPU, RAM ou GPU com o equipamento energizado.</li>
+                <li>Não abra a fonte de alimentação.</li>
+                <li>Não atualize BIOS sem confirmar modelo/revisão e seguir o procedimento oficial.</li>
+                <li>Não condene um componente com base apenas no número de bipes.</li>
+            </ul>
+        </div>
+
+        <!-- Fontes e vídeos -->
+        <section class="section-head">
+            <div>
+                <span class="eyebrow">FONTES E VÍDEOS</span>
+                <h2>Referências para aprofundar</h2>
+            </div>
+        </section>
+
+        <div class="info-panel ref-list">
+            <a href="https://www.asrock.com/support/faq.asp?k=beep" target="_blank" rel="noopener">ASRock — códigos AMI BIOS e AMI UEFI / casos específicos</a>
+            <a href="https://download1.gigabyte.com/Files/Manual/motherboard_manual_ga-8s648fxm_e.pdf" target="_blank" rel="noopener">GIGABYTE — manual antigo com exemplos de AMI e Award (referência histórica)</a>
+            <a href="https://www.dell.com/support/kbdoc/en-ap/000124349/understanding-beep-codes-on-a-dell-desktop-pc?lang=en" target="_blank" rel="noopener">Dell — entender códigos sonoros por família de computador</a>
+            <a id="videoLink" href="https://www.youtube.com/results?search_query=c%C3%B3digos+de+bipes+BIOS+diagn%C3%B3stico" target="_blank" rel="noopener">YouTube — vídeos explicativos sobre códigos de bipes</a>
+        </div>
+
+    </main>
+
+    <!-- Rodapé -->
+    <div class="footer">
+        <p style="margin-top: 0.5rem; color: #888;">
+            © 2027 DM Informática <span><i class="fa-solid fa-fade fa-code"></i> </span>Todos os direitos reservados
+        </p>
+    </div>
+
+    <script src="js/bipes.js"></script>
+
+</body>
+
+</html>

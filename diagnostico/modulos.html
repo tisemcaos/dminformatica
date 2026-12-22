@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+	<link rel="icon" type="image/png" href="/favicon.png">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Módulos de diagnóstico</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/diag-global.css">
+    <style>
+        .module-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .module-card {
+            display: block;
+            background: linear-gradient(145deg, #171a24, #11131a);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 22px;
+            min-height: 205px;
+            transition: .2s;
+        }
+
+        .module-card:hover {
+            transform: translateY(-3px);
+            border-color: #8d4b2a;
+        }
+
+        .module-card i {
+            font-size: 25px;
+            color: var(--orange);
+        }
+
+        .module-card p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .module-card small { color: #ffb184; }
+
+        .module-tools {
+            display: flex;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .module-tools input {
+            flex: 1;
+            background: #11131a;
+            border: 1px solid var(--line);
+            color: white;
+            border-radius: 10px;
+            padding: 13px;
+        }
+
+        @media (max-width: 650px) {
+            .module-tools { display: block; }
+            .module-tools input { width: 100%; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Barra superior -->
+    <header class="topbar">
+        <a class="brand" href="index.html">
+            <img src="../img/logo.png" alt="DM Informática">
+            <span>DM Diagnóstico<small>Biblioteca modular</small></span>
+        </a>
+        <nav>
+            <a href="index.html"><i class="fa-solid fa-home  "></i> Início</a>
+            <a href="diagnosticos.html"><i class="fa-solid fa-magnifying-glass  "></i> Pesquisar</a>
+            <a href="admin_diag.html"><i class="fa-solid fa-sliders  "></i> Administração</a>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <!-- Título da página -->
+        <section class="page-title">
+			<span class="contact-eyebrow"><i class="fa-solid fa-satellite-dish"></i> BIBLIOTECA TÉCNICA ORGANIZADA</span>
+            <h1>Módulos de <span>diagnóstico.</span></h1>
+            <p>Escolha uma área técnica para consultar sintomas, causas, testes, procedimentos, soluções e documentação de referência.</p>
+        </section>
+
+        <!-- Filtro de módulos -->
+        <div class="module-tools">
+            <input id="moduleSearch" type="search" placeholder="Filtrar módulos por assunto...">
+        </div>
+
+        <!-- Grade de módulos (preenchida via JS) -->
+        <div id="moduleGrid" class="module-grid"></div>
+
+        <p class="disclaimer">
+            As fichas são roteiros de investigação. Códigos e procedimentos variam por modelo, revisão, firmware e versão do sistema. Confirme sempre a documentação específica antes de substituir peças ou alterar firmware.
+        </p>
+
+    </main>
+
+    <!-- Rodapé -->
+    <div class="footer">
+        <p style="margin-top: 0.5rem; color: #888;">
+            © 2027 DM Informática <span><i class="fa-solid fa-fade fa-code"></i> </span>Todos os direitos reservados
+        </p>
+    </div>
+
+    <script src="js/modulos.js"></script>
+
+</body>
+
+</html>

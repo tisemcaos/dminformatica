@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+	<link rel="icon" type="image/png" href="/favicon.png">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Módulo técnico</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/diag-global.css">
+    <style>
+        .module-hero {
+            padding: 26px;
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            background: linear-gradient(135deg, #1b2028, #14161d);
+            margin: 20px 0;
+        }
+
+        .module-hero p {
+            color: var(--muted);
+            max-width: 850px;
+        }
+
+        .module-note {
+            padding: 14px 18px;
+            background: #30291b;
+            border-left: 4px solid #e5b85c;
+            border-radius: 8px;
+            color: #f3dfb3;
+            margin: 18px 0;
+        }
+
+        .module-results {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 13px;
+        }
+
+        .module-results .diagnostic-card { display: flex; }
+
+        @media (max-width: 700px) {
+            .module-results { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Barra superior -->
+    <header class="topbar">
+        <a class="brand" href="index.html">
+            <img src="../img/logo.png" alt="">
+            <span>DM Diagnóstico<small>Módulo técnico</small></span>
+        </a>
+        <nav>
+            <a href="modulos.html"><i class="fa-solid fa-layer-group  "></i> Módulos</a>
+            <a href="diagnosticos.html"><i class="fa-solid fa-magnifying-glass "></i> Pesquisar</a>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <!-- Cabeçalho do módulo (preenchido via JS) -->
+        <section id="moduleHero" class="module-hero"></section>
+
+        <div class="module-note">
+            Use os testes em ordem e registre cada resultado. Não substitua componentes apenas por associação de sintomas: confirme por teste cruzado, medição ou documentação do modelo.
+        </div>
+
+        <!-- Filtro de sintomas dentro do módulo -->
+        <div class="filters">
+            <input id="moduleFilter" type="search" placeholder="Pesquisar sintomas dentro deste módulo...">
+        </div>
+
+        <!-- Contador e lista de diagnósticos -->
+        <div id="moduleCount" class="result-summary"></div>
+        <div id="moduleDiagnostics" class="module-results"></div>
+
+    </main>
+
+    <!-- Rodapé -->
+    <div class="footer">
+        <p style="margin-top: 0.5rem; color: #888;">
+            © 2027 DM Informática <span><i class="fa-solid fa-fade fa-code"></i> </span>Todos os direitos reservados
+        </p>
+    </div>
+
+    <script src="js/modulo.js"></script>
+
+</body>
+
+</html>

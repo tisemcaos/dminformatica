@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+	<link rel="icon" type="image/png" href="/favicon.png">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Pesquisar problema</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/diag-global.css">
+</head>
+
+<body>
+
+    <!-- Barra superior -->
+    <header class="topbar">
+        <a class="brand" href="index.html">
+            <img src="../img/logo.png" alt="">
+            <span>DM Diagnóstico<small>Pesquisa de problemas</small></span>
+        </a>
+        <nav>
+            <a href="index.html"><i class="fa-solid fa-home  "></i> Home</a>
+            <a href="modulos.html"><i class="fa-solid fa-layer-group"></i> Módulos</a>
+            <a href="admin_diag.html"><i class="fa-solid fa-sliders"></i> Administração</a>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <!-- Título da página -->
+        <div class="page-title">
+			<span class="contact-eyebrow"><i class="fa-solid fa-satellite-dish"></i> CONSULTA TÉCNICA</span>
+            <h1>O que está <span>acontecendo?</span></h1>
+            <p>Descreva o sintoma com suas próprias palavras. A biblioteca localizará os problemas relacionados e mostrará causas prováveis, testes e procedimentos.</p>
+        </div>
+
+        <!-- Formulário de busca por sintoma -->
+        <form id="searchForm" class="symptom-search">
+            <i class="fa-solid fa-fade fa-magnifying-glass"></i>
+            <input id="search" type="search" placeholder="Ex.: computador dando 3 bipes e não liga" autocomplete="off">
+            <button class="btn primary">Pesquisar</button>
+        </form>
+
+        <!-- Sugestões de consulta -->
+        <div class="examples">
+            <span>Experimente:</span>
+            <button type="button" data-query="computador dando 3 bipes e não liga">3 bipes e não liga</button>
+            <button type="button" data-query="computador liga mas não dá vídeo">Liga sem vídeo</button>
+            <button type="button" data-query="computador não liga">Não liga</button>
+            <button type="button" data-query="computador muito lento">Muito lento</button>
+        </div>
+
+        <!-- Resumo e lista de diagnósticos -->
+        <div id="resultSummary" class="result-summary" aria-live="polite"></div>
+        <div id="diagnosticList" class="diagnostic-list"></div>
+
+    </main>
+
+    <!-- Rodapé -->
+    <div class="footer">
+        <p style="margin-top: 0.5rem; color: #888;">
+            © 2027 DM Informática <span><i class="fa-solid fa-fade fa-code"></i> </span>Todos os direitos reservados
+        </p>
+    </div>
+
+    <script src="js/diagnosticos.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+	<link rel="icon" type="image/png" href="/favicon.png">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#101116">
+    <title>DM Diagnóstico</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/diag-global.css">
+    <style>
+        .cards { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+    </style>
+</head>
+
+<body>
+
+    <!-- Barra superior -->
+    <header class="topbar">
+        <a class="brand" href="index.html">
+            <img src="../img/logo.png" alt="DM Informática">
+            <span>DM Diagnóstico<small>Central técnica de diagnóstico</small></span>
+        </a>
+        <nav>
+            <a href="../index.html"
+			target="_blank" 
+			rel="noopener noreferrer"><i class="fa-solid fa-house-user"></i> Site DM</a>
+            <a href="admin_diag.html"
+			target="_blank" 
+			rel="noopener noreferrer"><i class="fa-solid fa-sliders"></i> Administração</a>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <!-- Hero -->
+        <section class="hero">
+			<span class="contact-eyebrow"><i class="fa-solid fa-satellite-dish"></i> CENTRAL DE CONHECIMENTO TÉCNICO</span>
+            <h1>Métodos para <em>diagnósticos.</em></h1>
+            <p>Procedimentos estruturados para identificar falhas de hardware e software, registrar evidências e orientar a próxima etapa do atendimento.</p>
+            <div class="hero-actions">
+                <a class="btn primary" href="diagnosticos.html"><i class="fa-shake fa-solid fa-magnifying-glass"></i> Pesquisar</a>
+                <a class="btn ghost" href="checklists.html"><i class="fa-solid fa-list-check"></i> Checklists</a>
+            </div>
+        </section>
+
+        <!-- Estatísticas (preenchidas via JS) -->
+        <section class="stats" id="stats"></section>
+
+        <section class="all-fiches-cta" aria-label="Acesso à biblioteca completa">
+            <a class="btn ghost" href="todas-fichas.html">
+                Acessar <i class="fa-solid fa-fade fa-arrow-right"></i>
+            </a>
+        </section>
+
+        <!-- Acesso rápido -->
+        <section class="section-head">
+            <div>
+                <span class="eyebrow">BIBLIOTECA TÉCNICA</span>
+                <h2>Acesso rápido</h2>
+            </div>
+        </section>
+
+        <section class="cards">
+
+            <a class="feature-card" href="modulos.html">
+                <i class="fa-solid fa-layer-group"></i>
+                <h3>Módulos técnicos</h3>
+                <p>Explore áreas organizadas por especialidade, com diagnósticos, testes e soluções.</p>
+                <span>Ver todos os módulos <i class="fa-solid fa-arrow-right"></i></span>
+            </a>
+
+            <a class="feature-card" href="diagnosticos.html">
+                <i class="fa-solid fa-stethoscope"></i>
+                <h3>Diagnósticos</h3>
+                <p>Digite o sintoma e encontre causas prováveis, testes e procedimentos.</p>
+                <span>Explorar <i class="fa-solid fa-arrow-right"></i></span>
+            </a>
+
+            <a class="feature-card" href="bipes.html">
+                <i class="fa-solid fa-volume-high"></i>
+                <h3>Bipes da BIOS</h3>
+                <p>Consulte uma ficha técnica com hipóteses e testes.</p>
+                <span>Abrir procedimento <i class="fa-solid fa-arrow-right"></i></span>
+            </a>
+
+            <a class="feature-card" href="ferramentas.html">
+                <i class="fa-solid fa-screwdriver-wrench"></i>
+                <h3>Ferramentas</h3>
+                <p>Pesquise ferramentas para diagnósticos, veja para que servem e acesse os sites oficiais.</p>
+                <span>Consultar <i class="fa-solid fa-arrow-right"></i></span>
+            </a>
+
+            <a class="feature-card" href="codigos-erros.html">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <h3>Códigos de erro</h3>
+                <p>Pesquise códigos de erro do Windows, POST, BIOS e impressoras com causas e testes.</p>
+                <span>Consultar <i class="fa-solid fa-arrow-right"></i></span>
+            </a>
+
+        </section>
+
+        <p class="disclaimer">
+            <i class="fa-solid fa-circle-info"></i> Os roteiros orientam a investigação. Confirme códigos e procedimentos na documentação do fabricante e registre os testes realizados antes de concluir o diagnóstico.
+        </p>
+
+    </main>
+
+    <!-- Rodapé -->
+    <div class="footer">
+        <p style="margin-top: 0.5rem; color: #888;">
+            © 2027 DM Informática <span><i class="fa-solid fa-fade fa-code"></i> </span>Todos os direitos reservados
+        </p>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+
+</body>
+
+</html>

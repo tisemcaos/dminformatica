@@ -1,0 +1,74 @@
+[
+  {
+    "id": "triagem-inicial-computador",
+    "title": "Triagem inicial de computador",
+    "category": "Diagnóstico",
+    "description": "Coleta inicial para identificar sintomas e delimitar a investigação antes de abrir o equipamento.",
+    "time": "10–20 minutos",
+    "items": [
+      "Registrar marca, modelo e número de série do equipamento.",
+      "Descrever o sintoma informado pelo usuário e quando começou.",
+      "Verificar estado físico, sinais de impacto, líquido ou superaquecimento.",
+      "Conferir tomada, cabo de energia, carregador e conexões externas.",
+      "Verificar se há LEDs, ventoinhas, bipes ou mensagens na tela.",
+      "Testar com periféricos externos desconectados, quando aplicável.",
+      "Registrar fotos, mensagens de erro e condições em que a falha ocorre.",
+      "Confirmar autorização e realizar backup antes de qualquer intervenção que possa afetar dados."
+    ]
+  },
+  {
+    "id": "manutencao-preventiva-desktop",
+    "title": "Manutenção preventiva de desktop",
+    "category": "Manutenção preventiva",
+    "description": "Roteiro para inspeção, limpeza e verificação de componentes e refrigeração.",
+    "time": "30–60 minutos",
+    "items": [
+      "Desligar o equipamento, desconectar da energia e seguir cuidados contra descarga eletrostática.",
+      "Inspecionar gabinete, filtros, entradas de ar e sinais de oxidação ou líquido.",
+      "Remover poeira com método e ferramentas adequados, sem forçar componentes.",
+      "Verificar fixação de ventoinhas, dissipador e cabos.",
+      "Inspecionar visualmente capacitores, conectores e cabos da fonte sem abrir a fonte.",
+      "Verificar temperaturas em repouso e sob carga controlada.",
+      "Consultar saúde SMART do armazenamento e registrar alertas.",
+      "Executar teste de memória quando houver sintomas ou como parte do plano de manutenção.",
+      "Verificar atualizações de sistema e drivers conforme política do equipamento.",
+      "Registrar serviços executados, peças utilizadas e recomendações."
+    ]
+  },
+  {
+    "id": "validacao-pos-reparo",
+    "title": "Validação após reparo",
+    "category": "Validação pós-reparo",
+    "description": "Confirma que o defeito original foi corrigido e que funções essenciais continuam operacionais.",
+    "time": "15–40 minutos",
+    "items": [
+      "Repetir o cenário que reproduzia o defeito original.",
+      "Confirmar inicialização e desligamento sem erros.",
+      "Verificar reconhecimento de CPU, memória e unidades de armazenamento.",
+      "Executar testes direcionados ao componente reparado.",
+      "Verificar temperaturas, ruídos e estabilidade durante o teste.",
+      "Testar portas, rede, áudio, vídeo e periféricos relacionados ao reparo.",
+      "Conferir se não há novos alertas no Gerenciador de Dispositivos ou logs relevantes.",
+      "Confirmar integridade dos dados e funcionamento dos aplicativos essenciais.",
+      "Registrar resultados, limitações e evidências dos testes."
+    ]
+  },
+  {
+    "id": "entrega-equipamento",
+    "title": "Conferência para entrega do equipamento",
+    "category": "Entrega de equipamentos",
+    "description": "Conferência final antes de devolver o equipamento ao cliente ou usuário.",
+    "time": "5–15 minutos",
+    "items": [
+      "Conferir identificação do equipamento e acessórios recebidos.",
+      "Verificar acabamento, tampa, parafusos e integridade física.",
+      "Confirmar inicialização e acesso ao sistema, conforme autorização.",
+      "Validar as funções relacionadas ao chamado.",
+      "Confirmar que arquivos e configurações do usuário foram preservados, quando aplicável.",
+      "Retirar mídias e ferramentas de manutenção utilizadas.",
+      "Registrar peças substituídas e serviços realizados.",
+      "Informar ao usuário os testes executados e eventuais recomendações.",
+      "Obter confirmação de recebimento e encerrar o atendimento."
+    ]
+  }
+]

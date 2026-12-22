@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+	<link rel="icon" type="image/png" href="/favicon.png">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#101116">
+    <title>Todas as fichas técnicas</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/diag-global.css">
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" href="index.html">
+        <img src="../img/logo.png" alt="DM Informática">
+        <span>DM Diagnóstico<small>Biblioteca completa de fichas técnicas</small></span>
+    </a>
+    <nav>
+        <a href="index.html"><i class="fa-solid fa-house"></i> Início</a>
+        <a href="modulos.html"><i class="fa-solid fa-layer-group"></i> Módulos</a>
+        <a href="admin_diag.html"><i class="fa-solid fa-sliders"></i> Administração</a>
+    </nav>
+</header>
+
+<main class="container">
+    <div class="page-title">
+			<span class="contact-eyebrow"><i class="fa-solid fa-satellite-dish"></i> BIBLIOTECA TÉCNICA COMPLETA</span>
+        <h1>Todas as fichas <em>técnicas.</em></h1>
+        <p>Consulte a biblioteca completa, filtre por especialidade ou pesquise por defeito, sintoma e componente.</p>
+    </div>
+
+    <div class="fiche-toolbar">
+        <input id="ficheSearch" type="search" placeholder="Pesquisar ficha, sintoma, componente..." autocomplete="off" aria-label="Pesquisar fichas técnicas">
+        <select id="moduleFilter" aria-label="Filtrar por módulo">
+            <option value="">Todos os módulos</option>
+        </select>
+    </div>
+    <p id="ficheCount" class="fiche-count" aria-live="polite">Carregando fichas técnicas...</p>
+    <section id="ficheList" class="fiche-list" aria-label="Lista de fichas técnicas"></section>
+</main>
+
+<!-- Rodapé -->
+    <div class="footer">
+        <p style="margin-top: 0.5rem; color: #888;">
+            © 2027 DM Informática <span><i class="fa-solid fa-fade fa-code"></i> </span>Todos os direitos reservados
+        </p>
+    </div>
+<script src="js/todas-fichas.js"></script>
+</body>
+</html>
